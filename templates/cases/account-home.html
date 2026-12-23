@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from "brand.html" import header_logo %}
+{% block title %}이용 방법 선택 · 법정의 문{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='start-choice.css') }}">{% endblock %}
+{% block content %}
+<div class="start-choice">
+  <header class="start-bar">
+    <div class="start-brand">{{ header_logo() }}</div>
+    
+  </header>
+  <main class="start-main" aria-labelledby="start-heading">
+    <div class="start-intro"><p class="start-kicker" lang="en">YOUR STORY, THE NEXT CHAPTER</p><h1 id="start-heading">어디서 시작할까요?</h1><p>새로운 사건을 정리하거나, 저장한 사건의 결과를 다시 확인하세요.</p></div>
+    <div class="start-options">
+      <a class="start-panel start-new" href="{{ url_for('select_crime') }}" aria-labelledby="home-new-title" aria-describedby="home-new-description">
+        <article>
+          <div class="start-copy"><span class="start-ribbon">새로운 사건 시작</span><h2 id="home-new-title">설문지 작성하기</h2><p id="home-new-description">사건에 대한 답변을 남기고<br> 가상재판과 결과지를 확인하세요.</p><span class="start-cta ui-button ui-primary" aria-hidden="true">시작하기 <span>→</span></span></div>
+          <svg class="start-illustration" viewBox="0 0 220 290" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="board" x2="1" y2="1"><stop stop-color="#8b4d28"/><stop offset="1" stop-color="#30180d"/></linearGradient><linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fff3d3"/><stop offset="1" stop-color="#d8a86d"/></linearGradient><linearGradient id="clip" x2="0" y2="1"><stop stop-color="#ffdf91"/><stop offset=".5" stop-color="#b7752c"/><stop offset="1" stop-color="#f3cc74"/></linearGradient></defs>
+            <g transform="translate(25 15) rotate(9 90 140)"><path d="M3 35 164 12 184 254 22 271Z" fill="#b98957" opacity=".55"/><rect x="10" y="25" width="162" height="240" rx="10" fill="url(#board)" stroke="#b97a3a" stroke-width="3"/><rect x="23" y="38" width="136" height="210" rx="2" fill="url(#paper)"/><rect x="31" y="48" width="120" height="192" fill="none" stroke="#ad7743" opacity=".6"/><path d="M62 29v-8h20a14 14 0 1 1 28 0h20v23H62Z" fill="url(#clip)" stroke="#7f491b" stroke-width="2"/><circle cx="96" cy="17" r="7" fill="#583016" stroke="#e7bb68" stroke-width="2"/>
+            <g fill="none" stroke="#a97543" stroke-width="2"><path d="M44 82h15v15H44Zm0 39h15v15H44Zm0 39h15v15H44Z"/><path d="m46 88 4 4 10-13m-14 48 4 4 10-13m-14 48 4 4 10-13" stroke="#684525"/><path d="M70 85h63m-63 10h48m-48 29h63m-63 10h48m-48 29h63m-63 10h48" opacity=".7"/></g><circle cx="121" cy="218" r="20" fill="#7b2f21" stroke="#b47a43" stroke-width="3"/><path d="m112 217 7 7 13-15" fill="none" stroke="#e4ba70" stroke-width="3"/>
+            <g transform="rotate(20 164 153)"><rect x="158" y="63" width="12" height="147" rx="5" fill="#251710" stroke="#d2a45e" stroke-width="2"/><path d="m158 205 6 25 6-25" fill="#d7ad63"/><path d="M160 88h8m-8 100h8" stroke="#e5bd73" stroke-width="4"/></g></g>
+          </svg>
+        </article>
+      </a>
+      <a class="start-panel start-saved" href="{{ url_for('cases.saved_case_list') }}" aria-labelledby="home-saved-title" aria-describedby="home-saved-description">
+        <article>
+          <div class="start-copy"><span class="start-ribbon">내 사건 다시 보기</span><h2 id="home-saved-title">결과지 확인하기</h2><p id="home-saved-description">이미 작성한 사건의 결과를<br> 언제든 다시 확인할 수 있습니다.</p><span class="start-cta ui-button ui-secondary" aria-hidden="true">확인하기 <span>→</span></span></div>
+          <svg class="start-illustration" viewBox="0 0 220 290" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="folder" x2="1" y2="1"><stop stop-color="#ae7742"/><stop offset="1" stop-color="#4f2b18"/></linearGradient><linearGradient id="report-paper" x2=".9" y2="1"><stop stop-color="#ffdfaa"/><stop offset="1" stop-color="#c08c54"/></linearGradient></defs>
+            <g transform="translate(20 18) rotate(10 90 140)"><path d="M8 26h52l12 14h105v224H8Z" fill="#4d2a16" stroke="#cf9a54" stroke-width="2"/><path d="M20 34h140v218H20Z" fill="#b48a5a"/><path d="M28 22h140v226H28Z" fill="#e0b57c"/><path d="M7 56h171v208H7Z" fill="url(#folder)" stroke="#d6a360" stroke-width="2"/><rect x="29" y="62" width="129" height="177" rx="2" fill="url(#report-paper)" stroke="#b57f43"/><rect x="37" y="70" width="113" height="161" fill="none" stroke="#a46c37" opacity=".65"/>
+            <g fill="none" stroke="#7b4c29" stroke-width="2"><path d="M93 86v39m-23-30h46m-36 0-9 20h18Zm26 0-9 20h18ZM82 128h23"/><path d="M56 155h77m-77 13h77m-77 13h61m-61 26h77m-77 10h48" opacity=".65"/></g><path d="M137 28h21v75l-11-10-10 10Z" fill="#7b2d25" stroke="#bb7950" stroke-width="2"/><path d="M144 31v58" stroke="#d0a264" opacity=".75"/></g>
+          </svg>
+        </article>
+      </a>
+    </div>
+  </main>
+</div>
+{% endblock %}

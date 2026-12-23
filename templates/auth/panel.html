@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='game-scenes.css') }}">
+{% endblock %}
+{% block content %}
+{% set printed_title = request.endpoint == "auth.register" or request.endpoint == "auth.forgot_password" %}
+<main class="auth-page court-backdrop game-scene">
+  <section class="auth-panel game-plate{% if printed_title %} game-plate--printed-title{% endif %} {% block panel_variant %}{% endblock %}" aria-labelledby="auth-title">
+    <div class="plate-cap" aria-hidden="true"></div>
+    <div class="plate-inner">
+      <h1 class="{% if printed_title %}visually-hidden{% else %}court-title auth-title{% endif %}" id="auth-title">
+        <span>{% block auth_heading %}{% endblock %}</span>
+      </h1>
+      {% block auth_intro %}{% endblock %}
+      {% for message in get_flashed_messages() %}
+        <p class="auth-notice" role="status">{{ message }}</p>
+      {% endfor %}
+      {% if error %}<p class="auth-notice auth-error" role="alert">{{ error }}</p>{% endif %}
+      {% block auth_form %}{% endblock %}
+    </div>
+    <div class="plate-base" aria-hidden="true"></div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+{% endblock %}

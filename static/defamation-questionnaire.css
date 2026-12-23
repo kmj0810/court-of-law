@@ -1,0 +1,8 @@
+[data-defamation-form] [hidden]{display:none!important}
+[data-defamation-form] .defamation-detail{margin:1rem 0;padding:1rem;border:1px solid #715333;border-radius:12px;background:rgba(32,18,10,.45)}
+[data-defamation-form] .defamation-detail>summary{cursor:pointer;color:#ead5a8;font-size:1rem;min-height:44px;align-content:center}
+[data-defamation-form] input:not([type=radio]):not([type=checkbox]){font-size:16px;max-width:100%;color-scheme:dark}
+[data-defamation-form] .case-fields{min-width:0;border:0;padding:0;margin:0}
+[data-defamation-form] .case-field-error{color:#ffcc9e}
+[data-defamation-form] .case-question-title{line-height:1.6}
+@media(max-width:600px){[data-defamation-form] .case-options{grid-template-columns:1fr}[data-defamation-form] .case-actions{flex-wrap:wrap}[data-defamation-form] .defamation-detail{padding:.75rem}}

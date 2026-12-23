@@ -1,0 +1,236 @@
+/* The supplied plates share the same center crop. The middle grows with the real form. */
+.auth-page.game-scene {
+  padding: clamp(1rem, 4vh, 2.75rem) max(.65rem, env(safe-area-inset-right));
+  background: radial-gradient(ellipse at 50% 79%, #683619, #32190f 55%, #21100b);
+}
+.game-scene::before, .game-scene::after {
+  --scene-photo: url("images/style-court.png");
+  width: min(37%, max(44svh, 312px));
+  background-image: linear-gradient(#2c14051f, #1e0b0670), var(--scene-photo);
+  background-size: auto 100%, auto max(100svh, 710px);
+}
+.game-scene::before { mask-image: linear-gradient(to right, #000 49%, transparent 100%); }
+.game-scene::after { mask-image: linear-gradient(to left, #000 49%, transparent 100%); }
+.game-scene:has(.auth-panel--verify)::before,
+.game-scene:has(.auth-panel--verify)::after { --scene-photo: url("images/recovery-court.png"); }
+
+.auth-panel.game-plate {
+  --plate-art: url("images/style-court.png");
+  --rail-size: clamp(6px, 1.2cqw, 10px);
+  container-type: inline-size;
+  width: min(100%, 38rem);
+  padding: 0;
+  filter: drop-shadow(0 1.15rem 1.5rem #1a0909bf);
+}
+
+/* The registration frame tracks the width of the height-scaled login artwork. */
+.game-plate.auth-panel--wide { width: min(100%, clamp(25rem, 55.5svh, 35.75rem)); }
+.game-plate.auth-panel--wide .plate-inner { --rail-size: clamp(5px, 1.4cqw, 8px); }
+.game-plate.auth-panel--verify {
+  --plate-art: url("images/recovery-court.png");
+  width: min(100%, 42.5rem);
+}
+.game-plate.auth-panel--style { width: min(100%, 39rem); }
+
+.plate-cap, .plate-base {
+  background-image: var(--plate-art);
+  background-size: 205.15% auto;
+  background-repeat: no-repeat;
+}
+.plate-cap {
+  position: relative;
+  clip-path: polygon(0 13.8cqw, 3% 9.25cqw, 10% 6.15cqw, 37% 6.15cqw, 41% 2.8cqw, 46% .75cqw, 50% .55cqw, 54% .75cqw, 59% 2.8cqw, 63% 6.15cqw, 90% 6.15cqw, 97% 9.25cqw, 100% 13.8cqw, 100% 100%, 0 100%);
+  aspect-ratio: 815 / 118;
+  background-position: center 2.95%;
+}
+.game-plate--printed-title .plate-cap {
+  aspect-ratio: 815 / 184;
+  background-position: center 3.2%;
+}
+.game-plate:not(.game-plate--printed-title) .plate-cap::after {
+  position: absolute;
+  inset: 80% 12% 0;
+  background: linear-gradient(#3b1e11, #3d1e12);
+  content: "";
+}
+.plate-base {
+  aspect-ratio: 815 / 55;
+  background-position: center 92.1%;
+  clip-path: polygon(0 0, 100% 0, 100% 23%, 97% 55%, 90% 90%, 10% 90%, 3% 55%, 0 23%);
+}
+.plate-inner {
+  position: relative;
+  padding: .85rem clamp(1.15rem, 5.4cqw, 2.5rem) .7rem;
+  background:
+    linear-gradient(90deg, #c67a29 0 1px, #ffd18a 2px, #ca7729 4px, #622911 5px,
+      #ec9b3b 7px, #3c1c11 var(--rail-size), transparent calc(var(--rail-size) + 2px)) left top / 51% 100% no-repeat,
+    linear-gradient(270deg, #c67a29 0 1px, #ffd18a 2px, #ca7729 4px, #622911 5px,
+      #ec9b3b 7px, #3c1c11 var(--rail-size), transparent calc(var(--rail-size) + 2px)) right top / 51% 100% no-repeat,
+    radial-gradient(ellipse at 50% 30%, #502819, #34190f 78%);
+}
+.game-plate--printed-title .plate-inner { padding-top: .6rem; }
+.game-plate .auth-intro { margin: 0 auto .95rem; }
+.game-plate .auth-title {
+  margin: 0 0 .75rem;
+  font-family: var(--court-body);
+  font-size: clamp(1.45rem, 5.6cqw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px #97471c, 0 4px #30150a, 0 0 16px #ed963e52;
+}
+
+.game-plate form, .game-plate .auth-fields { grid-template-columns: minmax(0, 1fr); }
+.game-plate .auth-fields {
+  padding: clamp(.65rem, 3.2cqw, 1.25rem);
+  gap: clamp(.55rem, 1.6cqw, .85rem);
+  background: linear-gradient(135deg, #65341e87, #54291782);
+  border-color: #914d323d;
+  border-radius: .9rem;
+}
+.game-plate.auth-panel--wide .auth-fields {
+  --label-width: 7.45rem;
+  --label-gap: .6rem;
+  padding: clamp(.65rem, 2.8cqw, .9rem);
+  gap: .6rem;
+}
+.game-plate.auth-panel--wide .auth-field > label { gap: .42rem; font-size: .92rem; }
+@container (min-width: 29rem) {
+  .game-plate.auth-panel--wide .auth-fields { --label-width: 8.2rem; }
+}
+.game-plate.auth-panel--wide .auth-field input { min-height: 44px; }
+.game-plate.auth-panel--wide .auth-secondary { min-height: 44px; padding-inline: .58rem; }
+.game-plate .auth-field { row-gap: .25rem; }
+.game-plate .auth-fields small { word-break: keep-all; }
+.game-plate .auth-field > label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: #ffe8c8;
+  word-break: keep-all;
+}
+.game-plate .auth-field input {
+  min-height: 42px;
+  border: 1px solid #b59478;
+  border-radius: .75rem;
+  background: linear-gradient(180deg, #3e2117, #552c1d);
+  box-shadow: inset 0 2px 4px #2d160b76;
+}
+.game-plate .auth-field input::placeholder { color: #d5b4a2; opacity: 1; }
+.game-plate .auth-secondary {
+  border: 2px solid #f6bd62;
+  color: #ffd584;
+  background: linear-gradient(#5a3318, #34170c);
+  box-shadow: inset 0 1px #ffd68a61;
+}
+.field-art {
+  flex: none;
+  width: 1.23rem;
+  height: 1.23rem;
+  background: url("images/style-court.png") no-repeat;
+  background-size: 1024px auto;
+}
+.field-art--account { background-position: -302px -149px; }
+.field-art--password { background-position: -302px -195px; }
+.field-art--mail {
+  width: 1.15rem;
+  height: .78rem;
+  border: 1.5px solid #ffcd82;
+  border-radius: 2px;
+  background: linear-gradient(35deg, transparent 48%, #ffcd82 50% 57%, transparent 60%) left top / 50% 65% no-repeat,
+    linear-gradient(-35deg, transparent 48%, #ffcd82 50% 57%, transparent 60%) right top / 50% 65% no-repeat;
+}
+
+.game-plate .auth-design { padding: .35rem 0 0; }
+.game-plate .style-options label {
+  border-color: #a97850;
+  background: linear-gradient(#653521, #421f13);
+  box-shadow: inset 0 1px #e1a95759, 0 2px #2b110a8f;
+}
+.game-plate .style-options label:has(:checked) {
+  border-color: #ffdc93;
+  background: linear-gradient(#985334, #5c2a17);
+  box-shadow: inset 0 1px #ffda91a0, 0 0 0 1px #e2a74c;
+}
+
+.game-plate .court-rule { margin: .1rem auto; width: min(100%, 27rem); }
+.game-plate .court-action {
+  justify-self: center;
+  width: min(100%, 29rem);
+  min-height: 50px;
+  font-size: clamp(1rem, 3.2cqw, 1.35rem);
+  background: linear-gradient(#ffe697 0%, #ffb641 48%, #f6a130 49%, #e4891f 92%);
+  border-color: #ffde8c;
+  box-shadow: inset 0 2px #fff3b9, inset 0 -2px #bd671f, 0 4px #9b4a18, 0 8px 14px #1f0d0785;
+}
+.game-plate .court-action:hover:not(:disabled) { filter: brightness(1.1); }
+.game-plate .court-action:disabled {
+  color: #d9bda1;
+  background: #4b2c1f;
+  border-color: #a47d54;
+  box-shadow: none;
+}
+.game-plate .art-signup {
+  width: min(87%, 23rem);
+  aspect-ratio: 538 / 85;
+  padding: 0;
+  border: 0;
+  color: transparent;
+  background: url("images/style-court.png") center 78.6% / 310.78% auto no-repeat;
+  box-shadow: none;
+}
+.game-plate .art-signup:hover:not(:disabled) {
+  background: url("images/style-court.png") center 78.6% / 310.78% auto no-repeat;
+}
+.game-plate .auth-footer { margin: .95rem 0 .3rem; font-weight: 700; }
+.game-plate .auth-footer a::before { content: "←" / ""; margin-inline-end: .55rem; }
+.game-plate .auth-notice { margin-top: .2rem; }
+
+.game-scene .crime-header {
+  border-bottom: 3px double #b981465c;
+  background: linear-gradient(#392013f2, #23120cf5);
+}
+.crime-selection .crime-header { background:transparent; border-block-end-color:transparent; }
+.game-scene .crime-intro {
+  position: relative;
+  padding: .75rem 0;
+  background: radial-gradient(ellipse, #4a2110ae, transparent 71%);
+}
+.game-scene .crime-intro .court-title { font-size: clamp(2rem, 6vw, 3.6rem); }
+.game-scene .crime-intro .court-rule { width: min(100%, 31rem); }
+.game-scene .crime-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 8rem;
+  border: 1px solid #a16d3b;
+  border-radius: .9rem .25rem;
+  background: linear-gradient(151deg, #553021f5, #2e190ff7 75%);
+  box-shadow: inset 0 0 0 3px #30170e, inset 0 0 0 4px #c28e5145, 0 .35rem .65rem #1d0b0770;
+}
+.game-scene .crime-card::before,
+.game-scene .crime-card::after {
+  position: absolute;
+  width: 1.45rem;
+  height: .9rem;
+  border: solid #dbaa69;
+  content: "";
+  pointer-events: none;
+}
+.game-scene .crime-card::before { top: .26rem; left: .26rem; border-width: 1px 0 0 1px; border-radius: .45rem 0; }
+.game-scene .crime-card::after { bottom: .26rem; right: .26rem; border-width: 0 1px 1px 0; border-radius: .45rem 0; }
+.game-scene .crime-card[aria-current="true"] {
+  border-color: #ffe3a3;
+  background: radial-gradient(ellipse at 45% 0%, #925531, #57321e 72%);
+  box-shadow: inset 0 0 0 3px #552a16, inset 0 0 0 4px #edb664, 0 .35rem .65rem #1d0b07b0;
+}
+.game-scene .crime-card[aria-current="true"]::before,
+.game-scene .crime-card[aria-current="true"]::after { border-color: #ffe6a5; }
+
+@media (max-width: 34rem) {
+  .game-scene .crime-card { min-height: 0; }
+  .game-plate .style-options { gap: .45rem; }
+  .game-plate .style-options label { padding-inline: .4rem; }
+  .plate-inner { padding-inline: 1rem; }
+}
+@media (forced-colors: active) {
+  .game-plate .art-signup { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; }
+}

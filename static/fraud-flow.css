@@ -1,0 +1,13 @@
+/* Reuse the existing case report components without changing the trial scene. */
+.fraud-flow .report-header { min-block-size: auto; }
+.fraud-flow .case-steps { flex-wrap: wrap; }
+.fraud-flow .result-law h3 { color: var(--report-accent); margin-block: .9rem .3rem; font-size: 1.1rem; }
+.fraud-flow .loan-reason { margin-block: .8rem; }
+.fraud-flow .loan-reason p { font-size: .94rem; line-height: 1.65; }
+.fraud-flow .report-headline { font-size: 1.1rem; line-height: 1.75; }
+.fraud-flow .fraud-brief ul { padding-inline-start: 1.25rem; line-height: 1.75; }
+.fraud-flow .report-box { overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .fraud-flow .case-steps { gap: .5rem; font-size: .8rem; }
+  .fraud-flow .report-actions { gap: .75rem; }
+}

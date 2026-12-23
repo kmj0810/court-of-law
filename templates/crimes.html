@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "brand.html" import header_logo %}
+{% from "court.html" import rule %}
+{% block title %}범죄 유형 선택 · 법정의 문{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='game-scenes.css') }}">{% endblock %}
+
+{% block content %}
+<div class="crime-page court-backdrop game-scene crime-selection">
+  <header class="crime-header">
+    <div class="crime-shell crime-brand">
+      {{ header_logo() }}
+      
+    </div>
+  </header>
+  <main class="crime-shell crime-main">
+    <div class="crime-intro">
+      <h1 class="court-title">범죄 유형 선택</h1>
+      <p>가상 재판에서 다룰 범죄 유형을 하나 선택해 주세요.</p>
+      {{ rule(true) }}
+    </div>
+    <form action="{{ url_for('select_crime') }}" method="post" class="crime-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if error %}
+        <p class="crime-notice" role="alert">{{ error }}</p>
+      {% endif %}
+      <div class="crime-grid">
+        {% for id, (name, description) in crimes.items() %}
+          <button class="crime-card" type="submit" name="crime" value="{{ id }}"
+                  aria-labelledby="crime-{{ id }}-name" aria-describedby="crime-{{ id }}-desc"
+                  {% if selected == id %}aria-current="true"{% endif %}>
+            <span class="crime-card-title" id="crime-{{ id }}-name">{{ name }}</span>
+            <span class="crime-card-marker" aria-hidden="true">→</span>
+            <span class="crime-card-description" id="crime-{{ id }}-desc">{{ description }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </form>
+  </main>
+</div>
+{% endblock %}

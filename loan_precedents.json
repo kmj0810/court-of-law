@@ -1,0 +1,106 @@
+[
+  {
+    "id": "230819",
+    "case": "2019노4467, 2020초기43",
+    "court": "대구지방법원",
+    "date": "2020-08-14",
+    "type": "대여금",
+    "story": "피고인2명이 피해자1명으로부터 3천만원 차용. 차용 용도와 변제재원 설명이 다투어짐.",
+    "party_claims": [
+      "피고인: 약국 개설 계약금을 돌려주려고 빌렸으며 공소사실과 같은 설명은 하지 않았음",
+      "변호인: 월세수입과 사후 계좌잔액으로 변제능력이 있었고 피해자가 이자 수령을 위해 기한을 연장함",
+      "피해자: 합의자금과 의장에게 맡겨 둔 돈을 설명받았고 변제를 독촉함"
+    ],
+    "court_findings": [
+      "문자 내용과 피해자 진술, 원심 인정 진술에 비추어 기망 인정",
+      "사후 계좌 입금은 인정하되 이를 변제 준비의 증명으로 보기 어려움",
+      "당시 채무·무재산·수입 부재 등으로 변제능력 주장을 배척"
+    ],
+    "issues": "차용 용도·변제재원 설명과 차용 당시 능력, 사후 자금 입금의 의미",
+    "damage_won": 30000000,
+    "victims": 1,
+    "recovery": "미변제 명시",
+    "settlement": "미합의·용서받지 못함 명시",
+    "prior": "확인 불가",
+    "outcome": "항소 모두 기각, 원심 유죄·피고인별 벌금 유지",
+    "fine_won_by_defendant": [
+      5000000,
+      3000000
+    ],
+    "imprisonment": null,
+    "collection": "별도 추징 명령 기재 없음",
+    "compensation": "피고인들 공동 3천만원 배상명령·가집행",
+    "finality": "확인 불가",
+    "use": "사건 비교 및 처벌 사례 설명 가능. 피고인별 벌금 구분. 배상액은 실제 지급액 아님",
+    "source_cache": "2026-11-20-법제처API/responses-redacted.json",
+    "official_source": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=230819",
+    "verification": "official_api_body_verified",
+    "nonappearance_policy": "기재 없음은 실제로 없었다는 뜻이 아님"
+  },
+  {
+    "id": "194869",
+    "case": "2012도14516",
+    "court": "대법원",
+    "date": "2016-04-28",
+    "type": "대여금",
+    "story": "계속된 카드대금 거래 중 2천만원 차용에 관한 공소사실.",
+    "party_claims": [
+      "공소사실: 자력과 변제의사 없이 차용",
+      "피고인은 후에 차용 사실 자체를 부인"
+    ],
+    "court_findings": [
+      "지속적 거래·소득·이자 송금과 대여자의 자금사정 인식 등을 검토",
+      "차용 당시 적극적인 기망과 편취고의를 단정하기 어려워 1심의 합리적 의심을 해소하지 못했다고 판단"
+    ],
+    "issues": "차용 당시 의사·능력과 사후 채무불이행 구별, 증명 정도",
+    "damage_won": 20000000,
+    "damage_status": "문제된 차용금/공소사실상 금액이며 대법원이 확정한 편취액 아님",
+    "victims": 1,
+    "recovery": "다른 카드채무 등과 섞인 송금 존재. 해당 원금 회복액 확인 불가",
+    "settlement": "확인 불가",
+    "prior": "확인 불가",
+    "outcome": "원심 유죄부분 파기환송. 확정 무죄 아님",
+    "fine_won_by_defendant": null,
+    "imprisonment": "이 대법원 판결에서 새 형량 선고 없음",
+    "collection": "기재 없음",
+    "compensation": "이 판결의 배상명령 없음. 별도 민사 승소는 실제 회복 아님",
+    "finality": "환송 후 최종 결과 확인 불가",
+    "use": "법적 쟁점·증명 부족 설명용. 처벌 통계와 확정 무죄 표본에서 제외",
+    "source_cache": "2026-11-20-대여금물품판례/batch3.json",
+    "official_source": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=194869",
+    "verification": "official_api_body_verified",
+    "nonappearance_policy": "기재 없음은 실제로 없었다는 뜻이 아님"
+  },
+  {
+    "id": "164920",
+    "case": "2009고단2310",
+    "court": "서울서부지방법원",
+    "date": "2011-02-23",
+    "type": "대여금",
+    "story": "회사 인수 명목3억원 차용, 인수 후 변제 및 주식·이사자리 제공 설명.",
+    "party_claims": [
+      "피고인의 구체적인 방어 주장은 본문에 별도 기재 없음"
+    ],
+    "court_findings": [
+      "신용불량·회사 인수 불확실·담보 부동산 처분권한 부재",
+      "변제 의사·능력 없이 차용금 명목 수표3억원을 받았다고 인정"
+    ],
+    "issues": "거래 당시 자력·담보권한 및 설명의 진실성",
+    "damage_won": 300000000,
+    "victims": 1,
+    "recovery": "확인 불가",
+    "settlement": "확인 불가",
+    "prior": "다른 사기 등 징역1년 집행유예2년 확정 전력 기재",
+    "outcome": "본건 징역1년",
+    "fine_won_by_defendant": null,
+    "imprisonment": "1년",
+    "collection": "기재 없음",
+    "compensation": "기재 없음",
+    "finality": "본건 확인 불가. 과거 다른 사건 확정과 구별",
+    "use": "인정사실·본건 처벌 표시 가능. 별도 양형이유 없음. 형법37조후단·39조 적용 특수성 표시",
+    "source_cache": "2026-11-20-법제처API/responses-refined-redacted.json",
+    "official_source": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=164920",
+    "verification": "official_api_body_verified",
+    "nonappearance_policy": "기재 없음은 실제로 없었다는 뜻이 아님"
+  }
+]

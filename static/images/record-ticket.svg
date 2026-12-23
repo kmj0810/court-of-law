@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" preserveAspectRatio="none">
+<defs>
+ <path id="ticket" d="M 50 8 H 630 A 42 42 0 0 1 672 50 V 155.0 A 28 28 0 0 0 672 211.0 V 316 A 42 42 0 0 1 630 358 H 50 A 42 42 0 0 1 8 316 V 211.0 A 28 28 0 0 0 8 155.0 V 50 A 42 42 0 0 1 50 8 Z"/>
+ <linearGradient id="leather" x2=".8" y2="1"><stop stop-color="#603720"/><stop offset=".5" stop-color="#392013"/><stop offset="1" stop-color="#21120c"/></linearGradient>
+ <linearGradient id="gold" x2=".15" y2="1"><stop stop-color="#fff2c1"/><stop offset=".12" stop-color="#a86b2d"/><stop offset=".46" stop-color="#f8d28b"/><stop offset=".63" stop-color="#a87237"/><stop offset=".96" stop-color="#edb865"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#d48d4440"/><stop offset="1" stop-color="#8d482300"/></radialGradient>
+ <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h1m1 2h1" stroke="#efc186" stroke-opacity=".07"/><path d="M1 0v1m2 1v1" stroke="#100803" stroke-opacity=".18"/></pattern>
+</defs>
+<use href="#ticket" fill="url(#leather)" stroke="#633618" stroke-width="15"/>
+<use href="#ticket" fill="url(#light)" stroke="url(#gold)" stroke-width="12"/>
+<use href="#ticket" fill="url(#grain)" stroke="#794a25" stroke-width="7"/>
+<use href="#ticket" fill="none" stroke="#f5d192" stroke-width="3"/>
+<use href="#ticket" transform="translate(10 10) scale(0.9705882352941176 0.9453551912568307)" fill="none" stroke="#c99652" stroke-width="1.4"/>
+<use href="#ticket" transform="translate(14 14) scale(0.9588235294117647 0.9234972677595629)" fill="none" stroke="#e9bf7840" stroke-width=".8" stroke-dasharray="2 2"/>
+</svg>

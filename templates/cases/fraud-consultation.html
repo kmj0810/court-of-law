@@ -1,0 +1,48 @@
+{# Presentation only: all guidance and source metadata come from approved rules. #}
+<div class="fraud-consultation">
+  <details class="report-box consultation-section report-disclosure">
+    <summary>{{ icon('scales') }} 검토할 주요 법적 쟁점</summary>
+    <ul>
+      {% for item in consultation.issues %}<li>{{ item.text }}</li>{% endfor %}
+    </ul>
+  </details>
+  <div class="consultation-columns">
+    <details class="report-box consultation-section report-disclosure">
+      <summary>{{ icon('file') }} 추가 확인할 정보와 준비 자료</summary>
+      <p class="consultation-caption">{{ consultation.preparation_notice }}</p>
+      <ul>
+        {% for item in consultation.preparation %}<li>{{ item.text }}</li>{% endfor %}
+      </ul>
+      {% if consultation.answer_checks %}
+        <h3>답변에서 함께 확인할 부분</h3>
+        <ul>
+          {% for item in consultation.answer_checks %}<li>{{ item.text }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </details>
+    <details class="report-box consultation-section report-disclosure">
+      <summary>{{ icon('chat') }} 변호사에게 물어볼 질문</summary>
+      <ul>
+        {% for item in consultation.lawyer_questions %}<li>{{ item.text }}</li>{% endfor %}
+      </ul>
+    </details>
+  </div>
+  <details class="report-box consultation-section consultation-sources report-disclosure">
+    <summary>{{ icon('file') }} 관련 법령 및 공식 출처</summary>
+    <p class="consultation-caption">{{ consultation.law_applicability.message }}</p>
+    <ul>
+      {% for source in consultation.legal_sources %}
+        <li>
+          <h3><a href="{{ source.url }}" rel="noreferrer">{{ source.title }} <span class="consultation-link-label">공식 원문</span></a></h3>
+          <p>{{ source.scope }}</p>
+          <p class="consultation-source-meta">
+            {% if source.version_effective_on %}확인한 법령 버전 시행일: <time datetime="{{ source.version_effective_on }}">{{ source.version_effective_on }}</time> · {{ source.law_number }}<br>{% endif %}
+            {% if source.decided_on %}선고일: <time datetime="{{ source.decided_on }}">{{ source.decided_on }}</time> · {{ source.court }} · {{ source.case_number }}<br>{% endif %}
+            공식 자료 확인일: <time datetime="{{ source.checked_on }}">{{ source.checked_on }}</time>
+          </p>
+          <p class="consultation-caption">{{ source.note }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+</div>

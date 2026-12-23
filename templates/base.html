@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110904">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}법정의 문{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='court-theme.css') }}">
+  {% block styles %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='brand.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='ui-common.css') }}">
+  {% if request.endpoint in ('auth.login','auth.register','auth.forgot_password','auth.resend_verification','auth.reset_password','auth.verify_email') %}<link rel="stylesheet" href="{{ url_for('static', filename='auth-input.css') }}">{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='ux-final.css') }}">
+</head>
+<body>
+  {% block content %}{% endblock %}
+  <script src="{{ url_for('static', filename='ui-common.js') }}" defer></script>
+</body>
+</html>

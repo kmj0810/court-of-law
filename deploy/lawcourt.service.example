@@ -1,0 +1,26 @@
+[Unit]
+Description=LawCourt Waitress
+After=network.target
+
+[Service]
+Type=simple
+User=lawcourt
+Group=lawcourt
+WorkingDirectory=/opt/lawcourt
+EnvironmentFile=/etc/lawcourt/production.env
+ExecStart=/opt/lawcourt/.venv/bin/python /opt/lawcourt/serve_production.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/lawcourt
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Suppress application traceback/URL logs until a reviewed redaction policy is installed.
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

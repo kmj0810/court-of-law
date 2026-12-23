@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from "brand.html" import header_logo %}
+{% from 'cases/choice-icons.html' import choice_icon %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='questionnaire-scene.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='case-report.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fraud-consultation.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='loan-comparison.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fraud-flow.css') }}">
+{% endblock %}
+{% macro icon(name) -%}<svg class="report-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='questionnaire-icons.svg') }}#{{ name }}"></use></svg>{%- endmacro %}
+{% block content %}
+<div class="questionnaire-scene report-scene fraud-flow">
+  <header class="case-masthead">
+    <div class="case-brand">{{ header_logo() }}</div>
+    <ol class="case-steps" aria-label="전체 진행 단계"><li class="report-step-done">설문 완료</li><li {% if not result_page %}aria-current="step"{% endif %}>사건 요약서</li><li>가상재판</li><li {% if result_page %}aria-current="step"{% endif %}>재판 결과지</li></ol>
+  </header>
+  <main class="report-main" aria-labelledby="report-title">
+    <div class="questionnaire-panel report-panel">
+      <div class="report-crest" aria-hidden="true">{{ icon('scales') }}</div>
+      <header class="report-header"><div><p class="report-kicker" lang="en">{{ 'TRIAL REPORT' if result_page else 'CASE RECORD' }}</p><h1 id="report-title">{{ '재판 결과지' if result_page else '사기 사건 요약서' }}</h1><p>{{ '입력한 진술에 따른 가상 공방과 실제 판례를 구분해 확인하세요.' if result_page else '입력한 내용을 확인하고, 수정이 필요하면 답변을 고쳐 주세요.' }}</p></div></header>
+      {% block report_body %}{% endblock %}
+    </div>
+    <div class="report-actions">{% block report_actions %}{% endblock %}</div>
+  </main>
+</div>
+{% endblock %}

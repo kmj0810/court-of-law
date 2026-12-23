@@ -1,0 +1,239 @@
+/* Reuse the approved frames, artwork and colours. */
+.brand-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; inline-size:100%; min-inline-size:0; }
+:is(.case-brand,.start-brand) { inline-size:100%; }
+.case-masthead { flex-wrap:wrap; }
+.case-masthead .case-steps { margin-inline-start:auto; }
+.account-nav { display:flex; align-items:center; gap:.65rem; color:#f2d5a3; font:500 .95rem/1.4 var(--court-body); }
+.account-name { max-inline-size:12rem; overflow-wrap:anywhere; }
+.account-toggle { display:grid; place-items:center; inline-size:44px; block-size:44px; padding:.6rem; color:#f1cd8a; background:none; border:0; border-radius:.3rem; cursor:pointer; anchor-name:--account-toggle; }
+.account-toggle svg { inline-size:24px; block-size:24px; stroke:currentColor; stroke-width:1.7; }
+.account-dropdown { inset:auto; margin:0; padding:.4rem; inline-size:10.25rem; max-inline-size:calc(100vw - 1rem); border:1px solid #8d683d; border-radius:.5rem; background:#28180f; color:#ffe5b5; box-shadow:none; }
+@supports(position-area:block-end) { .account-dropdown { position-anchor:--account-toggle; position-area:block-end span-inline-start; position-try-fallbacks:flip-inline,flip-block; margin-block-start:.3rem; } }
+.account-dropdown a,.account-dropdown button { display:block; inline-size:100%; box-sizing:border-box; padding:.7rem .8rem; min-block-size:44px; border:0; border-radius:.25rem; background:none; color:inherit; font:500 .95rem/1.4 var(--court-body); text-decoration:none; text-align:start; white-space:nowrap; cursor:pointer; }
+.account-dropdown form { margin:0; }
+.account-dropdown a:hover,.account-dropdown button:hover { background:#d9a45420; }
+.account-dropdown [type=submit]::before { content:none; }
+:is(.account-toggle,.account-dropdown a,.account-dropdown button,.record-text-action,.record-delete,.result-navigation a,.modal-cancel,.modal-delete,.login-forgot):focus-visible { outline:2px solid #f5d28e; outline-offset:3px; }
+.login-entry .login-forgot { inline-size:auto; min-block-size:44px; display:flex; align-items:center; color:#dcb983; background:none; border:0; box-shadow:none; font:.8rem/1.4 var(--court-body); text-decoration:none; }
+.login-entry .login-forgot:hover { color:#ffda8e; background:#d9a45420; text-decoration:none; }
+.login-entry-options { flex-wrap:wrap; }
+.login-entry-options .login-forgot { margin-inline-start:auto; }
+.case-question { scroll-margin-block-start:6rem; }
+.case-question.is-unanswered { outline:0; box-shadow:none; background:none; }
+.survey-inline-error { display:flex; gap:.4rem; color:#f08f84; margin:.6rem 0 0; font:500 .9rem/1.5 var(--court-body); }
+.survey-inline-error[hidden] { display:none; }
+body .case-actions .ui-button { font-size:1.05rem !important; min-block-size:3.2rem !important; padding:.65rem 1.2rem !important; }
+body .trial-page { inline-size:calc(100% - 2rem); max-inline-size:min(72rem,calc((100dvh - 17rem)*1.777)); padding:.5rem 0 1rem; }
+body .trial-dialogue { position:relative; margin-block-start:0; padding:.7rem 1.2rem .35rem; grid-template-columns:6rem minmax(0,1fr); grid-template-rows:auto auto; column-gap:1.2rem; row-gap:.25rem; align-items:center; min-block-size:10.5rem; border-block-start:0; background:linear-gradient(145deg,#321c11,#160c08); }
+body .trial-portrait { inline-size:6rem; }
+body .trial-speech h2 { font-size:1.1rem; margin-block-end:.5rem; }
+body .trial-speech p { font-size:1.05rem; line-height:1.65; }
+body .trial-controls { position:static; grid-column:2; grid-row:2; justify-self:end; align-self:end; margin:0; gap:.3rem; }
+body .trial-portrait { grid-row:1 / span 2; align-self:center; }
+body .trial-controls :is(button,#trial-next) { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; padding:.6rem; border:0; border-radius:0; background:none; color:#d8b980; box-shadow:none; }
+.trial-controls svg { inline-size:24px; block-size:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+body .trial-controls :is(button,#trial-next):hover:not(:disabled) { background:none; color:#ffe7ac; }
+body .trial-controls button:disabled { opacity:.38; cursor:default; }
+body .trial-speech { grid-column:2; grid-row:1; align-self:center; }
+.report-scene:has(.result-outcomes) .report-main { max-inline-size:72rem; }
+.report-scene:has(.result-outcomes) .report-panel { padding:1.6rem 2rem 1.15rem; }
+.report-scene:has(.result-outcomes) .report-header h1 { font-size:2.15rem; }
+.report-scene:has(.result-outcomes) .report-header p { font-size:.98rem; }
+.report-scene:has(.result-outcomes) .result-outcome-card { padding:.95rem; }
+.report-scene:has(.result-outcomes) .result-outcome-title { font-size:clamp(1.5rem,2vw,2rem); }
+.result-navigation { inline-size:100%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem 1.5rem; }
+.result-nav-rule { display:flex; align-items:center; gap:1rem; flex-basis:100%; color:#d9b56c; }
+.result-nav-rule::before,.result-nav-rule::after { content:''; block-size:1px; flex:1; background:linear-gradient(90deg,transparent,#b98a47); }
+.result-nav-rule::after { transform:scaleX(-1); }
+.result-nav-rule span { font-size:1.3rem; }
+.result-navigation a:not(.ui-button) { display:inline-flex; align-items:center; min-block-size:48px; padding:.6rem 1.05rem; border-radius:.55rem; color:#e7c797; font:500 1.02rem/1.5 var(--court-body); text-decoration:none; }
+.result-navigation a:not(.ui-button):hover { color:#ffda8e; background:#d9a45420; text-decoration:none; }
+.result-nav-right { display:flex; align-items:center; gap:clamp(1rem,3vw,2rem); flex-wrap:wrap; }
+.case-access:has(.record-archive) .crime-main { max-inline-size:72rem; }
+.case-access:has(.record-archive) .crime-intro { padding-block:.6rem; }
+.case-access:has(.record-archive) .crime-intro .court-title { font-size:clamp(2rem,3.3vw,3rem); }
+.case-access .record-archive { gap:1.5rem; }
+.case-access .record-archive .saved-record { min-block-size:18.5rem; padding:1.65rem 2.5rem 1.8rem; gap:.65rem; }
+.case-access .record-archive .crime-card-title { font-size:clamp(1.45rem,1.8vw,1.85rem); margin-block-start:.7rem; }
+.record-tab { font-size:.85rem; padding:.4rem .85rem; }
+.record-illustration { inline-size:38%; block-size:10.5rem; inset-inline-end:.8rem; inset-block-start:1.8rem; }
+.case-access .record-archive .saved-record > p { font-size:.9rem; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+.case-access .record-archive .saved-actions { display:flex; flex-wrap:wrap; align-items:center; inline-size:100%; gap:.4rem .7rem; padding-block-start:.7rem; border-block-start:1px solid #b98a4755; }
+.case-access .record-archive .saved-actions a { inline-size:auto; min-block-size:44px; padding:.4rem .45rem; font:600 .98rem/1.45 var(--court-body); }
+.case-access .record-archive .saved-actions a:first-child { inline-size:auto; min-block-size:44px; font-size:.98rem; }
+.case-access .record-archive .saved-actions a:first-child::after { content:none; }
+.case-access .record-archive .saved-actions a.record-text-action { border:0; border-radius:0; box-shadow:none; background:none; text-decoration:none; }
+.case-access .record-archive .saved-actions a.record-text-action:hover { color:var(--action-hover-text); background:var(--action-hover-bg); text-decoration:none; }
+.case-access .record-archive .record-delete { display:grid; place-items:center; margin:0 0 0 auto; padding:.6rem; min-inline-size:44px; min-block-size:44px; color:#a13d2d; border:0; background:none; text-decoration:none; cursor:pointer; }
+.case-access .record-archive .saved-record:nth-child(even) .record-delete { color:#e7aa96; }
+.record-delete .record-icon { inline-size:1.25rem; block-size:1.25rem; }
+.record-delete-dialog { inline-size:min(25rem,calc(100% - 2rem)); padding:1.4rem 1.2rem; border:1px solid #694b36; border-radius:.7rem; background:#2a1b14; box-shadow:0 .5rem 2rem #0005; }
+.record-delete-dialog h1 { margin:0; text-align:center; font:700 clamp(1.375rem,2vw,1.5rem)/1.5 var(--court-body); }
+.record-delete-dialog .record-delete-actions { display:flex; justify-content:center; align-items:center; gap:.65rem; margin-block-start:1.2rem; }
+.record-delete-dialog .record-delete-actions form { margin:0; }
+.record-delete-dialog button { min-block-size:44px; font:600 .95rem/1.4 var(--court-body); border:0; padding:.6rem 1rem; }
+.record-delete-dialog .modal-cancel { background:transparent; color:#dac6ae; }
+.record-delete-dialog .modal-delete { background:#703c30; color:#ffeddf; border-radius:.4rem; }
+.record-delete-dialog .modal-delete:hover { background:#854739; }
+.record-delete-dialog::backdrop { background:#100a07bd; }
+@media(max-width:70rem) and (min-width:45rem) { .result-outcome-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:62rem) { body .trial-page { max-inline-size:min(60rem,calc((100dvh - 17rem)*1.777)); } .case-access .record-archive { grid-template-columns:repeat(2,minmax(0,1fr)); } .case-access .record-archive .saved-record { padding:1.6rem 2rem 2rem; } .case-access .record-archive .saved-actions a.ui-button { flex-basis:100%; } .record-cover { inline-size:60%; } }
+@media(max-width:44rem) {
+ .brand-bar { gap:.5rem; } .account-nav { gap:.2rem; font-size:.85rem; } .account-name { max-inline-size:7rem; } .brand-bar .brand-header-logo { inline-size:min(42vw,11rem); } .case-masthead .case-steps { margin-inline-start:0; }
+ body .trial-page { inline-size:calc(100% - 1rem); max-inline-size:none; padding:.3rem 0 .7rem; } body .trial-dialogue { grid-template-columns:4.5rem minmax(0,1fr); column-gap:.75rem; padding:.8rem 1rem .35rem; grid-template-rows:auto auto; min-block-size:0; } body .trial-portrait { inline-size:4.5rem; } body .trial-speech p { font-size:1.02rem; line-height:1.75; } body .trial-speech h2 { font-size:1rem; } .trial-controls { grid-column:1 / -1; } body .trial-controls button { font-size:1rem; }
+ .report-scene:has(.result-outcomes) .report-panel { padding:1.4rem 1.2rem 1.1rem; } .report-scene:has(.result-outcomes) .report-header h1 { font-size:1.8rem; } .result-nav-right { gap:.6rem 1rem; inline-size:100%; justify-content:space-between; }
+ .case-access .record-archive { grid-template-columns:minmax(0,1fr); gap:1.2rem; } .case-access .record-archive .saved-record { min-block-size:19rem; padding:1.7rem 2.4rem 1.8rem; } .case-access .record-archive .crime-card-title { font-size:1.5rem; } .record-illustration { inset-block-start:2.5rem; inline-size:39%; } .case-access .record-archive .saved-actions { padding-block-start:.65rem; } .case-access .record-archive .saved-actions a.ui-button { flex-basis:auto; } .case-access .record-archive .saved-actions a { font-size:.93rem; }
+}
+@media(forced-colors:active) { .account-toggle,.record-delete { color:ButtonText; } }
+.record-delete-dialog { text-align:center; }
+@media(max-width:62rem) and (min-width:44.01rem) { .record-illustration { block-size:9rem; inline-size:36%; } }
+@media(max-width:44rem) { .record-illustration { block-size:9.5rem; inline-size:39%; inset-block-start:2rem; } }
+
+/* Align the document copy with one padded start line. */
+.report-header { padding-inline:.4rem; }
+.report-panel > .report-muted { margin-inline:.4rem; }
+body .case-steps { letter-spacing:.015em; font-weight:500; }
+.case-heading .case-guide { font-family:var(--court-body); line-height:1.65; }
+.case-access .record-archive .record-text-action { border-radius:.3rem; }
+.case-access .record-archive .record-delete:hover { background:#a13d2d15; border-radius:.3rem; }
+.result-nav-right > .ui-secondary { font-size:1.02rem !important; }
+@media(max-width:44rem) { .result-navigation { padding-inline:.6rem; } .report-header { padding-inline:.3rem; } }
+
+/* One action palette per paper surface; the approved modal is deliberately unchanged. */
+.case-access .record-archive .saved-record { --action-text:#ffe0a3; --action-hover-text:#fff0c9; --action-hover-bg:#d3aa5930; }
+.case-access .record-archive .saved-record:nth-child(odd) { --action-text:#4e2c16; --action-hover-text:#3b210e; --action-hover-bg:#d8b77245; }
+.case-access .record-archive .saved-actions .record-text-action { color:var(--action-text); text-decoration:none; }
+.case-access .record-archive .saved-actions a.ui-button { padding-inline:.45rem !important; }
+.case-access .record-archive .saved-actions a:first-child { border:0; box-shadow:none; }
+.case-access .record-archive .saved-record > p { text-wrap:pretty; }
+/* Reduce page scale through layout, never browser zoom or transforms. */
+.questionnaire-scene:not(.report-scene) { padding-inline:clamp(.8rem,3vw,2rem); }
+.questionnaire-scene:not(.report-scene) .questionnaire-panel { max-inline-size:70rem; padding:1.8rem clamp(1.2rem,3vw,2.6rem) 1.4rem; }
+.questionnaire-scene:not(.report-scene) .case-heading { padding-inline:28px; gap:1.5rem; }
+.questionnaire-scene:not(.report-scene) .case-heading h1 { font-size:clamp(1.6rem,2.2vw,2.1rem); }
+.questionnaire-scene:not(.report-scene) .questionnaire-panel > .case-help { padding-inline:28px; margin:.9rem 0 1.75rem; font:400 .94rem/1.7 var(--court-body); word-break:keep-all; }
+.questionnaire-scene:not(.report-scene) .case-question { padding:.95rem .75rem 1.4rem; gap:1rem; border-image:none; border-block-start:0; border-block-end:1px solid #c0966255; }
+.questionnaire-scene:not(.report-scene) .case-question::before { content:none; }
+.questionnaire-scene:not(.report-scene) .case-option { min-block-size:44px; min-height:44px; padding:.45rem .7rem; font-size:.96rem; line-height:1.45; }
+.survey-inline-error { margin:.65rem 0 .4rem; }
+@media(max-width:44rem) {
+ .questionnaire-scene:not(.report-scene) .questionnaire-panel { padding:1.35rem 1.3rem 1.1rem; }
+ .questionnaire-scene:not(.report-scene) .questionnaire-panel > .case-help { margin:.75rem 0 1.3rem; font-size:.9rem; }
+ .questionnaire-scene:not(.report-scene) .case-question { padding-block:.9rem 1.3rem; }
+ .questionnaire-scene:not(.report-scene) .case-option { font-size:.94rem; }
+ .result-navigation a:not(.ui-button) { padding-inline:.75rem; }
+}
+
+.report-scene a.loan-source:not(.ui-button) { border-radius:.55rem; padding:.5rem .75rem; text-decoration:none; }
+.report-scene a.loan-source:not(.ui-button):hover { background:#d9a45420; color:#ffda8e; text-decoration:none; }
+
+
+.start-new { --action-text:#4e2c16; --action-hover-text:#3b210e; --action-hover-bg:#d8b77245; }
+body .account-toggle { border:0; box-shadow:none; background:transparent; filter:none; }
+.case-access .record-archive .saved-record:nth-child(odd) .saved-actions :is(a,button):focus-visible { outline:2px solid #5a321b; outline-offset:3px; }
+
+/* Missing answers are identified by their red inline message, not an extra rule. */
+.questionnaire-scene:not(.report-scene) .case-actions { margin-block-start:1rem; }
+.questionnaire-scene:not(.report-scene) .case-question[data-question-parent] { border-inline:0; padding-inline:.75rem; }
+
+.questionnaire-scene:not(.report-scene) .case-actions { grid-template-columns:minmax(0,1fr) minmax(0,1fr); justify-items:stretch; }
+.questionnaire-scene:not(.report-scene) .case-actions .case-back[value="back"] { justify-self:start; width:auto; }
+.questionnaire-scene:not(.report-scene) .case-actions .case-next { justify-self:end; width:auto; }
+
+/* The existing flex row centers the brand and account controls within its header. */
+.brand-bar > .brand-home, .brand-bar > .account-nav { transform:none; }
+.questionnaire-scene:not(.report-scene) .case-actions { padding-inline:28px; }
+/* Center the identifying copy against the existing upper illustration area. */
+.case-access .record-archive .record-info { position:relative; inset-inline-start:36px; inline-size:58%; min-block-size:10.5rem; display:flex; flex-direction:column; justify-content:center; gap:.65rem; }
+.case-access .record-archive .record-info .record-cover { inline-size:100%; }
+.case-access .record-archive .record-tab { display:block; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:var(--record-muted); font:600 .9rem/1.5 var(--court-body); }
+.case-access .record-archive .record-info > p { inline-size:100%; margin:0; color:var(--record-muted); font:.9rem/1.65 var(--court-body); word-break:keep-all; overflow-wrap:anywhere; }
+@media(max-width:62rem) and (min-width:44.01rem) { .case-access .record-archive .record-info { min-block-size:9rem; } }
+@media(max-width:44rem) { .case-access .record-archive .record-info { min-block-size:10.2rem; } .case-access .record-archive .record-info > p { font-size:.8rem; } }
+
+
+
+@media(max-width:44rem) {
+ .questionnaire-scene:not(.report-scene) .case-actions { grid-template-columns:max-content minmax(0,1fr); }
+ body .questionnaire-scene:not(.report-scene) .case-actions .ui-button { padding-inline:.35rem !important; }
+ .questionnaire-scene:not(.report-scene) .case-actions [value=back] { grid-template-columns:1em minmax(0,auto); }
+ .questionnaire-scene:not(.report-scene) .case-actions [value=next] { grid-template-columns:minmax(0,auto) 1em; }
+ .questionnaire-scene:not(.report-scene) .case-next .case-button-text { grid-column:1; word-break:keep-all; }
+ .questionnaire-scene:not(.report-scene) .case-next .case-button-arrow { grid-column:2; }
+}
+@media(max-width:24rem) {
+ body .questionnaire-scene:not(.report-scene) .case-actions .ui-button { padding-inline:.25rem !important; column-gap:.25em; }
+}
+
+/* Match page density through component dimensions, preserving text zoom and artwork. */
+@media(min-width:44.01rem) {
+ .start-main { inline-size:min(100%,1160px); gap:1.6rem; padding-block:1.6rem 2.5rem; }
+ .start-intro h1 { font-size:clamp(2rem,1.5rem + 2.5vw,3.65rem); }
+ .start-intro > p:last-child { font-size:1rem; margin-block-start:.75rem; }
+ .start-panel article { min-block-size:20rem; padding:1.6rem; }
+ .start-copy h2 { font-size:clamp(1.45rem,1rem + 1.35vw,2.2rem); margin:.9rem 0 .65rem; }
+ .start-copy p { font-size:.92rem; line-height:1.65; }
+ .start-cta { margin-block-start:1.25rem; min-block-size:2.75rem; }
+ .questionnaire-scene:not(.report-scene) .questionnaire-panel { max-inline-size:60rem; padding:1.5rem 2.1rem 1.2rem; }
+ .questionnaire-scene:not(.report-scene) .case-heading { padding-block-end:1rem; }
+ .questionnaire-scene:not(.report-scene) .case-heading h1 { font-size:clamp(1.45rem,1.1rem + 1vw,1.8rem); }
+ .questionnaire-scene:not(.report-scene) .questionnaire-panel > .case-help { margin:.65rem 0 1.2rem; }
+ .questionnaire-scene:not(.report-scene) .case-question { padding-block:.75rem 1.05rem; gap:.75rem; }
+ .questionnaire-scene:not(.report-scene) .case-question-title { font-size:1rem; }
+ .questionnaire-scene:not(.report-scene) .case-number { min-inline-size:3.2rem; min-block-size:2rem; font-size:1.15rem; }
+ .questionnaire-scene:not(.report-scene) .case-option { padding:.35rem .6rem; font-size:.93rem; }
+ .report-scene .report-main { max-inline-size:71rem; }
+ .report-scene:has(.result-outcomes) .report-main { max-inline-size:64rem; }
+ .report-scene .report-panel { padding:1.4rem 2rem 1.15rem; }
+ .report-scene .report-header { min-block-size:7rem; gap:1.2rem; grid-template-columns:minmax(0,1fr) 12rem; }
+ .report-scene .report-header h1 { font-size:2.6rem; }
+ .report-scene .report-header p { font-size:1rem; }
+ .report-scene .report-folder-cover { max-inline-size:12rem; }
+ .report-scene .report-overview { margin-block:.8rem; padding:.8rem 1.1rem; }
+ .report-scene .report-headline { font-size:1.25rem; }
+ .report-scene .report-facts { gap:.8rem; margin-block-end:.85rem; }
+ .report-scene .report-fact { padding:.65rem .8rem; gap:.7rem; }
+ .report-scene .report-fact dd { font-size:1.1rem; }
+ .report-scene:has(.result-outcomes) .report-header { min-block-size:5.5rem; grid-template-columns:minmax(0,1fr); }
+ .report-scene:has(.result-outcomes) .report-header h1 { font-size:1.85rem; }
+ .report-scene:has(.result-outcomes) .result-outcome-card { padding:.8rem; }
+ .report-scene:has(.result-outcomes) .result-outcome-title { font-size:1.7rem; }
+ .result-outcome-grid { gap:.75rem; }
+ .result-outcome-reason { font-size:.9rem; margin-block-start:.55rem; padding-block-start:.55rem; }
+ .case-access:has(.record-archive) .crime-main { max-inline-size:64rem; }
+ .case-access:has(.record-archive) .crime-intro .court-title { font-size:2.6rem; }
+ .case-access .record-archive { gap:1.2rem; }
+ .case-access .record-archive .saved-record { min-block-size:16.5rem; padding:1.5rem 2.2rem 1.6rem; }
+ .case-access .record-archive .record-info { min-block-size:9rem; }
+ .case-access .record-archive .crime-card-title { font-size:1.55rem; }
+ .record-illustration { block-size:9rem; }
+}
+@media(min-width:44.01rem) and (max-width:62rem) {
+ .start-panel article { min-block-size:14rem; }
+ .start-copy h2 { font-size:1.85rem; }
+ .case-access .record-archive .saved-record { padding-inline:2rem; }
+}
+
+.trial-brand { padding-block:.6rem; }
+
+
+@media(min-width:44.01rem) {
+ .questionnaire-scene:not(.report-scene) .case-guide { font-size:1rem; margin-block-start:.5rem; }
+ .questionnaire-scene:not(.report-scene) .case-crime-ribbon { width:min(100%,12rem); padding:.5rem 2rem .5rem 1.2rem; font-size:1.1rem; }
+ .questionnaire-scene:not(.report-scene) .case-meter { width:12rem; padding:.6rem .75rem .85rem; font-size:.9rem; }
+ .questionnaire-scene:not(.report-scene) .case-quill { height:6rem; }
+}
+/* Keep long titles clear of the artwork in the two-column tablet layout. */
+@media(min-width:44.01rem) and (max-width:62rem) {
+ .case-access .record-archive .record-info { inline-size:calc(58% - 12px); block-size:9rem; flex:none; gap:.1rem; }
+ .case-access .record-archive .saved-record:has(.record-info > p:not(.crime-card-description)) .record-info { block-size:10rem; }
+ .case-access .record-archive .record-info .crime-card-title { margin-block-start:.2rem; }
+}
+
+.report-scene .report-header > div:first-child { padding-inline-start:28px; min-inline-size:0; }
+
+.report-scene .report-header .report-kicker { white-space:nowrap; }
+.report-scene .report-header .report-kicker::after { flex-shrink:1; min-inline-size:0; }
+
+/* Only these two pages share the transparent idle account control. */
+:is(.start-choice, .case-access:has(.record-archive)) .account-toggle:not(:hover):not([aria-expanded=true]) { background:transparent; }

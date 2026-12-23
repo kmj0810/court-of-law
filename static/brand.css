@@ -1,0 +1,8 @@
+/* Original horizontal logo, shared only by existing header brand slots. */
+.start-brand .brand-header-logo, .crime-brand .brand-header-logo, .case-brand .brand-header-logo {
+ display: block; flex: none; inline-size: 12rem; block-size: auto; aspect-ratio: 4 / 1;
+ max-inline-size: 100%; padding: 0; border: 0; background: none; filter: none;
+}
+@media (max-width: 42rem) {
+ .start-brand .brand-header-logo, .crime-brand .brand-header-logo, .case-brand .brand-header-logo { inline-size: 10rem; }
+}

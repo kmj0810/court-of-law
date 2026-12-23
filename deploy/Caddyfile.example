@@ -1,0 +1,12 @@
+# Replace hostname; validate with installed Caddy before any service start.
+# Direct browser -> Caddy -> loopback Waitress only. No CDN in this template.
+lawcourt.example.com {
+    reverse_proxy 127.0.0.1:8000 {
+        header_up -Forwarded
+        header_up -X-Forwarded-Host
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    # Access logging deliberately disabled; do not log OAuth query codes.
+    # No file_server: DB / backups / source are never served from disk.
+}

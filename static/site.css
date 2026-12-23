@@ -1,0 +1,327 @@
+:root {
+  color-scheme: dark;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background: #110904;
+  color: #f6dfb7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.landing {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #49200d, #130904 66%, #0b0603);
+}
+
+.door-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, min(177.48svh, 175vw));
+  aspect-ratio: 1670 / 941;
+  transform: translate(-50%, -50%);
+}
+
+.door-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.start {
+  position: absolute;
+  top: 55.8%;
+  left: 34.4%;
+  width: 31.3%;
+  height: 14.2%;
+  padding: 0;
+  border: 0;
+  border-radius: 18% / 46%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.start:hover { background: rgb(255 185 70 / 12%); }
+
+.start:focus-visible, button:focus-visible {
+  outline: 3px solid #ffe1a0;
+  outline-offset: 5px;
+}
+
+.purpose {
+  position: absolute;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 1rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: .35rem .75rem;
+  border-radius: 4px;
+  background: #120904e6;
+  color: #e7c997;
+  font-size: .8125rem;
+  text-align: center;
+}
+
+dialog {
+  width: min(27rem, calc(100% - 2rem));
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  border: 1px solid #c78c42;
+  border-radius: .75rem;
+  background: #211109;
+  color: #fff1d7;
+  box-shadow: 0 1rem 3rem #0009;
+  text-align: center;
+}
+
+dialog::backdrop { background: #090503c9; }
+dialog h2 { margin: 0; font-size: clamp(1.25rem, 5vw, 1.5rem); }
+dialog p { margin: .85rem 0 1.5rem; line-height: 1.6; color: #e7cca2; }
+
+.close {
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid #dea147;
+  border-radius: .35rem;
+  background: #f0bc70;
+  color: #251006;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.close:hover { background: #ffd698; }
+
+@media (max-aspect-ratio: 1/1) {
+  .door-art {
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+  .start { min-height: 44px; }
+}
+
+/* Crime selection */
+.crime-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 55% 0%, #2a170d 0%, transparent 61%),
+    linear-gradient(165deg, #170e09, #0f0a07 70%);
+  color: #f7ecd8;
+}
+
+.crime-shell {
+  width: min(100% - 2.5rem, 64rem);
+  margin-inline: auto;
+}
+
+.crime-header { border-bottom: 1px solid #3e2b1b; }
+
+.crime-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 4.25rem;
+  color: #edcb8e;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.crime-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #80613a;
+  border-radius: .35rem;
+  color: #e7bd78;
+  font: 1.2rem/1 "Segoe UI Symbol", sans-serif;
+}
+
+.crime-main { padding-block: clamp(2.5rem, 7vw, 4.6rem) 3rem; }
+
+.crime-intro { margin-bottom: clamp(1.65rem, 4vw, 2.6rem); }
+
+.crime-intro h1 {
+  margin: 0;
+  color: #fff2d8;
+  font-size: clamp(2rem, 5vw, 3.45rem);
+  font-family: "Batang", "AppleMyungjo", "Malgun Gothic", serif;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.crime-intro h1::after {
+  display: block;
+  width: 2.6rem;
+  height: 2px;
+  margin-top: 1.1rem;
+  background: #c3985c;
+  content: "";
+}
+
+.crime-intro p {
+  margin: 1.05rem 0 0;
+  color: #cbbba5;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+.crime-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.crime-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.crime-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: .65rem;
+  row-gap: .55rem;
+  align-content: start;
+  text-align: start;
+  min-height: 8.8rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #6c5034;
+  border-radius: .55rem;
+  background: linear-gradient(145deg, #271b13, #1b130e);
+  cursor: pointer;
+}
+
+.crime-card:hover { border-color: #bd925d; }
+.crime-card[aria-current="true"] {
+  border-color: #dfb36e;
+  background: linear-gradient(145deg, #432b17, #2a1b11);
+  box-shadow: inset 0 0 0 1px #b58443;
+}
+
+.crime-card:focus-visible,
+.crime-actions :focus-visible, .crime-notice:focus-visible {
+  outline: 2px solid #ffe3a7;
+  outline-offset: 4px;
+}
+
+.crime-card-marker {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  color: var(--court-gold);
+  line-height: 1;
+}
+
+.crime-card-title {
+  grid-column: 1;
+  grid-row: 1;
+  color: #f5d8a5;
+  font-size: 1.23rem;
+  font-weight: 700;
+}
+
+.crime-card-description {
+  grid-column: 1 / -1;
+  color: #d6c6af;
+  font-size: .92rem;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.crime-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.55rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #4d3623;
+}
+
+.crime-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 46px;
+  padding: .6rem 1rem;
+  border: 1px solid #745638;
+  border-radius: .4rem;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.crime-back { color: #e8d0a7; background: #1a120d; }
+.crime-back:hover { background: #332218; }
+
+.crime-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  border: 1px solid #987044;
+  border-radius: .4rem;
+  background: #2c1e12;
+  color: #f4d6a4;
+  line-height: 1.5;
+}
+
+
+@media (max-width: 52rem) {
+  .crime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 34rem) {
+  .crime-shell { width: calc(100% - 2rem); }
+  .crime-brand { min-height: 3.55rem; }
+  .crime-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .crime-card { min-height: 0; padding: .85rem 1rem; }
+}
+
+.crime-brand .crime-logout { margin-inline-start: auto; }
+.crime-logout button { cursor: pointer; }
+
+.crime-page.court-backdrop { background: radial-gradient(ellipse at 50% 23%, #462616, #25140c 66%, #140904); }
+.crime-page.court-backdrop::before, .crime-page.court-backdrop::after { opacity: .85; }
+.crime-header { border-color: #b7834860; background: #25120bdd; }
+.crime-brand-mark { border: 3px double var(--court-gold); color: var(--court-gold-light); }
+.crime-main { padding-top: clamp(2.05rem, 6vw, 4.3rem); }
+.crime-intro { text-align: center; }
+.crime-intro h1.court-title { color: var(--court-gold-light); font-family: var(--court-heading); }
+.crime-intro h1::after { content: none; }
+.crime-intro p { margin: .62rem 0 .9rem; color: var(--court-muted); }
+.crime-intro .court-rule { width: min(100%, 23rem); margin-inline: auto; }
+.crime-card {
+  border-color: #94643c;
+  background: linear-gradient(150deg, #46291bed, #27170ff5);
+  box-shadow: inset 0 1px #e2b3714d, 0 4px 13px #16090075;
+}
+.crime-card:hover { border-color: var(--court-gold); }
+.crime-card[aria-current="true"] {
+  border-color: var(--court-gold-light);
+  background: linear-gradient(145deg, #704226, #472719);
+  box-shadow: inset 0 0 0 1px #e4ae5e, inset 0 2px #ffe0a16b, 0 4px 14px #14070091;
+}
+.crime-card-title { color: var(--court-gold-light); }
+.crime-card-description { color: var(--court-muted); }
+.crime-actions { border-color: #bd8d535f; }
+.crime-notice { border-inline-start: .25rem solid var(--court-gold); }
+.crime-form > .crime-notice { margin: 0 0 1rem; }
+.crime-notice[role="alert"] { border-color: #f3a891; background: #54261e; color: #ffe5dc; }
+.landing .purpose { color: var(--court-gold-light); }

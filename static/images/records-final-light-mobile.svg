@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 410" preserveAspectRatio="none"><defs>
+<path id="edge" d="M 36 8 H 324 Q 331 8 335 16 Q 342 29 352 34 V 181.0 A 24 24 0 0 0 352 229.0 V 376 Q 342 381 335 394 Q 331 402 324 402 H 36 Q 29 402 25 394 Q 18 381 8 376 V 229.0 A 24 24 0 0 0 8 181.0 V 34 Q 18 29 25 16 Q 29 8 36 8 Z"/>
+<linearGradient id="material" x2=".7" y2="1"><stop stop-color="#fff0cb"/><stop offset="1" stop-color="#ebc18a"/></linearGradient>
+<linearGradient id="gold" x2=".12" y2="1"><stop stop-color="#fff5d0"/><stop offset=".15" stop-color="#bd7e3f"/><stop offset=".5" stop-color="#ffdf9a"/><stop offset=".7" stop-color="#bd7530"/><stop offset="1" stop-color="#ffd58d"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff4cf" stop-opacity=".2"/><stop offset="1" stop-color="#d78027" stop-opacity="0"/></radialGradient>
+<linearGradient id="glint"><stop stop-color="#fff0ba" stop-opacity="0"/><stop offset=".5" stop-color="#fff9da"/><stop offset="1" stop-color="#fff0ba" stop-opacity="0"/></linearGradient>
+<filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="2" seed="8" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".14"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<use href="#edge" fill="url(#material)" stroke="#663714" stroke-width="15"/>
+<use href="#edge" fill="url(#light)" stroke="url(#gold)" stroke-width="13"/>
+<use href="#edge" fill="none" stroke="#a96e34" stroke-width="8"/>
+<use href="#edge" fill="none" stroke="#ffdfa3" stroke-width="4"/>
+<use href="#edge" fill="none" stroke="#e4ad69" stroke-width="1"/>
+<use href="#edge" fill="#fff" filter="url(#texture)"/>
+<use href="#edge" transform="translate(13 13) scale(0.9277777777777778 0.9365853658536586)" fill="none" stroke="#8b5429" stroke-width="1.2"/>
+<use href="#edge" transform="translate(18 18) scale(0.9 0.9121951219512195)" fill="none" stroke="#b77c43" stroke-width=".7" stroke-dasharray="2 2"/>
+<g fill="none" stroke="#8b5429" stroke-width="1.2" opacity=".85"><path d="M31 62V43l17-10h18m-35 18 8-3v-7l9-2m-14 22 4-9 8-3"/><path d="M329 62V43l-17-10h-18m35 18-8-3v-7l-9-2m14 22-4-9-8-3"/><path d="M31 348v19l17 10h18m-35-18 8 3v7l9 2m-14-22 4 9 8 3"/><path d="M329 348v19l-17 10h-18m35-18-8 3v7l-9 2m14-22-4 9-8 3"/></g>
+<path d="M100.80000000000001 407H259.2" stroke="url(#glint)" stroke-width="3"/>
+</svg>

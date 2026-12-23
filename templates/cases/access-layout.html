@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from "brand.html" import header_logo %}
+{% from 'court.html' import rule %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='game-scenes.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='case-access.css') }}">{% endblock %}
+{% block content %}
+<div class="crime-page court-backdrop game-scene case-access">
+<header class="crime-header"><div class="crime-shell crime-brand">{{ header_logo() }}</div></header>
+<main class="crime-shell crime-main"><div class="crime-intro"><h1 class="court-title">{% block access_title %}{% endblock %}</h1><p>{% block access_intro %}{% endblock %}</p>{{ rule(true) }}</div>{% block access_body %}{% endblock %}</main></div>
+{% endblock %}

@@ -1,0 +1,83 @@
+/* Final approved record list. All selectors are isolated to this screen. */
+.case-access:has(.record-archive) .crime-main { width: min(100% - 3rem, 87.5rem); padding-block: .3rem 3rem; }
+.case-access:has(.record-archive) .crime-header .crime-shell { width: min(100% - 2rem,81rem); }
+.case-access:has(.record-archive) .crime-intro { padding: 0; margin-block-end: 2.1rem; background: none; }
+.case-access:has(.record-archive) .crime-intro .court-title { font-size: clamp(2.3rem,1rem + 4vw,4.8rem); line-height: 1.2; }
+.records-crest { display: block; inline-size: min(24rem,72%); block-size: auto; margin: 0 auto .5rem; mask-image: radial-gradient(ellipse,#000 45%,transparent 75%); }
+.records-title { display: inline-block; position: relative; }
+.records-laurel { position: absolute; inset-block-start: .15em; inline-size: .65em; block-size: 1.1em; mask-image: radial-gradient(ellipse,#000 35%,transparent 75%); }
+.records-laurel--left { inset-inline-start: -.75em; }
+.records-laurel--right { inset-inline-end: -.75em; }
+.case-access:has(.record-archive) .crime-intro p { margin: .6rem 0 .8rem; font-size: 1.15rem; color: #f7dfb4; }
+.case-access:has(.record-archive) .court-rule { inline-size: min(100%,37rem); }
+.case-access:has(.record-archive) .court-gavel { width: .65rem; height: .65rem; transform: rotate(45deg); background: #f6c77d; box-shadow: none; }
+.case-access:has(.record-archive) .court-gavel::before, .case-access:has(.record-archive) .court-gavel::after { content: none; }
+.records-desk { position: fixed; inset: auto 0 0; block-size: min(15rem,14.8vw); z-index: -1; pointer-events: none; background: url('images/records-final-reference.png') center bottom / 100% auto no-repeat; mask-image: linear-gradient(transparent,#000 35%); }
+.case-access .record-archive { gap: 2.5rem; padding-block: 0 3rem; }
+.case-access .record-archive .saved-record {
+ --record-text: #ffe6ba; --record-muted: #e8c894; --record-line: #ca9950;
+ --record-frame: url('images/records-final-dark.svg'); --record-tab-fill: linear-gradient(#ffe2a0,#f2b24d); --record-tab-text: #3e230d;
+ position: relative; isolation: isolate; container-type: inline-size; display: flex; flex-direction: column;
+ gap: 1rem; min-inline-size: 0; min-block-size: 24.375rem; padding: 2.4rem 3.9rem 3rem;
+ border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--record-text);
+}
+.case-access .record-archive .saved-record:nth-child(odd) {
+ --record-text: #43240f; --record-muted: #603a1d; --record-line: #92551f;
+ --record-frame: url('images/records-final-light.svg'); --record-tab-fill: linear-gradient(#874c21,#3c1908); --record-tab-text: #ffe5a7;
+}
+.case-access .record-archive .saved-record::before { content: ''; position: absolute; inset: 0; z-index: -2; width: auto; height: auto; border: 0; border-radius: 0; background: var(--record-frame) center / 100% 100% no-repeat; filter: drop-shadow(0 5px 2px #231006) drop-shadow(0 12px 15px #100401a0); pointer-events: none; }
+.case-access .record-archive .saved-record::after { content: none; }
+.record-illustration { position: absolute; z-index: -1; inset-inline-end: 1.25rem; inset-block-start: 2.65rem; inline-size: 42%; block-size: auto; aspect-ratio: 290 / 335; pointer-events: none; }
+.record-cover { inline-size: 58%; position: relative; margin: 0; padding: 0; }
+.record-icon { display: inline-block; flex: none; inline-size: 1.2em; block-size: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+.record-tab { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border: 1px solid #c4904e; border-radius: 2rem; background: var(--record-tab-fill); color: var(--record-tab-text); font: 700 1rem/1.35 var(--court-body); box-shadow: inset 0 1px 2px #ffe8b85c,0 3px 4px #3b190b50; }
+.record-tab > span { margin-inline-start: .3rem; font-variant-numeric: tabular-nums; }
+.case-access .record-archive .crime-card-title { margin: 1.1rem 0 0; color: var(--record-text); font-family: var(--court-heading); font-size: clamp(1.9rem,1.1rem + 1.35vw,2.7rem); line-height: 1.4; text-shadow: 0 1px #ffdb8630; word-break: keep-all; overflow-wrap: anywhere; }
+.case-access .record-archive .saved-record > p { position: relative; inline-size: 55%; margin: 0; color: var(--record-muted); font-size: .95rem; line-height: 1.75; }
+.crime-card-description .record-icon { margin-inline-end: .35rem; }
+.crime-card-description time { display: inline-block; white-space: nowrap; }
+.case-access .record-archive .saved-actions { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); inline-size: 54%; gap: .8rem .65rem; margin-block-start: auto; padding-block-start: .8rem; }
+.case-access .record-archive .saved-actions a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-block-size: 2.75rem; padding: .4rem .45rem; border: 1px solid var(--record-line); border-radius: 2rem; color: var(--record-text); background: transparent; font: 700 .95rem/1.4 var(--court-body); text-decoration: none; white-space: nowrap; }
+.case-access .record-archive .saved-actions a:first-child { grid-column: 1 / -1; inline-size: min(100%,16rem); min-block-size: 3.4rem; border: 2px solid #e8b466; color: #fff0cf; background: linear-gradient(#92521d,#301204); box-shadow: inset 0 1px 2px #ffe1a77d,0 3px 5px #36120155; font-size: 1rem; }
+.case-access .record-archive .saved-actions a:first-child::after { content: '›' / ''; margin-inline-start: .8rem; font-size: 1.5rem; line-height: 1; }
+.case-access .record-archive .saved-actions a:hover { text-decoration: underline; text-underline-offset: .2em; border-color: #f6ca7c; }
+.case-access .record-archive .saved-actions a:focus-visible { outline: 3px solid var(--record-text); outline-offset: 4px; }
+@media(max-width:62rem) {
+ .case-access .record-archive { grid-template-columns: minmax(0,1fr); }
+ .case-access .record-archive .saved-record { min-block-size: 25rem; }
+ .record-illustration { inline-size: min(42%,19rem); }
+}
+@media(max-width:42rem) {
+ .case-access:has(.record-archive) .crime-main { width: calc(100% - 1.25rem); padding-block-start: .8rem; }
+ .case-access:has(.record-archive) .crime-intro .court-title { font-size: clamp(2rem,1rem + 5vw,3rem); }
+ .records-crest { inline-size: 15rem; }
+ .case-access:has(.record-archive) .crime-intro p { font-size: .9rem; }
+ .case-access .record-archive { gap: 1.5rem; }
+ .case-access .record-archive .saved-record { --record-frame: url('images/records-final-dark-mobile.svg'); min-block-size: 25.5rem; padding: 1.8rem 2.9rem 2.25rem; gap: .8rem; }
+ .case-access .record-archive .saved-record:nth-child(odd) { --record-frame: url('images/records-final-light-mobile.svg'); }
+ .record-cover { inline-size: 58%; }
+ .record-tab { font-size: .75rem; padding: .4rem .65rem; gap: .3rem; }
+ .record-tab > .record-icon { display: none; }
+ .case-access .record-archive .crime-card-title { font-size: 1.45rem; margin-block-start: 1rem; }
+ .case-access .record-archive .saved-record > p { font-size: .8rem; inline-size: 57%; }
+ .record-illustration { inline-size: 41%; inset-block-start: 5.5rem; inset-inline-end: 1.4rem; }
+ .case-access .record-archive .saved-actions { inline-size: 100%; gap: .65rem .5rem; padding-block-start: 2rem; }
+ .case-access .record-archive .saved-actions a { font-size: .8rem; }
+ .case-access .record-archive .saved-actions a:first-child { inline-size: 100%; font-size: .9rem; min-block-size: 3rem; }
+ .records-desk { opacity: .65; }
+}
+@media(forced-colors:active) { .case-access .record-archive .saved-record { border: 2px solid CanvasText; color: CanvasText; } .record-illustration,.records-desk { display:none; } .case-access .record-archive .saved-actions a { border-color: LinkText; color: LinkText; } }
+
+.case-access .record-archive .record-delete { align-self: flex-start; position: relative; color: var(--record-muted); background: transparent; border: 0; padding: .35rem .5rem; min-block-size: 2.75rem; font: inherit; text-decoration: underline; cursor: pointer; }
+.record-delete-dialog { inline-size: min(28rem, calc(100% - 2rem)); max-block-size: calc(100svh - 2rem); box-sizing: border-box; overflow: auto; border: 1px solid #bd934e; border-radius: .6rem; padding: 1.5rem; color: #ffe6ba; background: #2a180f; box-shadow: 0 1rem 4rem #0009; }
+.record-delete-dialog h1 { font-size: 1.25rem; line-height: 1.5; }
+.record-delete-dialog p { line-height: 1.7; }
+.record-delete-dialog form { display: inline-block; margin: .5rem .5rem 0 0; }
+.record-delete-dialog button { min-block-size: 2.75rem; padding: .5rem 1rem; border: 1px solid #c39452; border-radius: .3rem; color: #ffe6ba; background: #3b2515; font: inherit; cursor: pointer; }
+.record-delete-dialog button[type=submit] { color: #fff; background: #753528; }
+.record-delete-dialog :focus-visible, .record-delete:focus-visible { outline: 3px solid #f9d897; outline-offset: 3px; }
+.record-delete-dialog:modal { overscroll-behavior: contain; }
+.record-delete-dialog::backdrop { background: #100905bf; overflow: hidden; overscroll-behavior: contain; }
+
+/* Reveal this page's existing backdrop without changing the header geometry. */
+.case-access:has(.record-archive) .crime-header { background:transparent; border-block-end-color:transparent; }

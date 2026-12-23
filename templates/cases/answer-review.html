@@ -1,0 +1,16 @@
+      <details class="report-box report-details">
+        <summary><span>전체 답변 보기</span><span class="report-note">사용자가 입력한 답변이며, 사실관계와 증거의 진위는 별도 확인이 필요합니다.</span></summary>
+        {% for entries in report.sections %}
+          <section class="report-answer-page">
+            <header>
+              <h2>질문지 {{ loop.index }}페이지</h2>
+              <a class="ui-button ui-secondary report-edit" href="{{ url_for('cases.questions', crime=crime, page=loop.index, edit=1) }}" aria-label="질문지 {{ loop.index }}페이지 답변 수정">수정</a>
+            </header>
+            <dl>
+              {% for label, answer in entries %}
+                <div><dt>{{ label }}</dt><dd>{{ answer }}</dd></div>
+              {% endfor %}
+            </dl>
+          </section>
+        {% endfor %}
+      </details>

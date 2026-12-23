@@ -1,0 +1,20 @@
+{% extends "auth/panel.html" %}
+{% from "court.html" import rule %}
+{% from "auth/fields.html" import csrf_input, design_options %}
+{% block title %}법정 화면 스타일 · 법정의 문{% endblock %}
+{% block auth_heading %}법정 화면 스타일{% endblock %}
+{% block panel_variant %}auth-panel--style{% endblock %}
+{% block auth_intro %}<p class="auth-intro">가상재판에서 사용할 화면 스타일을 골라 주세요.</p>{% endblock %}
+{% block auth_form %}
+<form method="post">
+  {{ csrf_input() }}
+  <fieldset class="auth-design google-design">
+    <legend class="visually-hidden">법정 화면 스타일</legend>
+    <div class="style-options">{{ design_options() }}</div>
+  </fieldset>
+  <p class="auth-help">스타일은 화면 연출에만 사용됩니다.</p>
+  {{ rule(true) }}
+  <button class="ui-button ui-primary auth-primary court-action">범죄 선택으로</button>
+</form>
+<div class="auth-footer"><a class="ui-button ui-secondary" href="{{ url_for('auth.login') }}">로그인으로 돌아가기</a></div>
+{% endblock %}

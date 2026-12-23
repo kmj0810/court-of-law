@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="landing">
+  <h1 class="visually-hidden">법정의 문</h1>
+  <div class="door-scene">
+    <img class="door-art" src="{{ url_for('static', filename='images/court-door.png') }}"
+         width="1670" height="941" alt="" fetchpriority="high">
+    <a class="start" href="{{ url_for('auth.login') }}">
+      <span class="visually-hidden">START · 시작하기</span>
+    </a>
+  </div>
+  <p class="purpose">교육용 가상 형사재판</p>
+</main>
+{% endblock %}

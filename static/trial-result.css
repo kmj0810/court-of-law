@@ -1,0 +1,22 @@
+/* Result-only hierarchy; the existing court palette and frame stay in use. */
+.report-scene:has(.result-outcomes) .report-header { grid-template-columns: minmax(0,1fr); gap: 0; padding-block-end: .7rem; }
+.report-scene:has(.result-outcomes) .report-header h1 { font-size: clamp(1.9rem,3vw,2.8rem); }
+.result-outcomes { margin-block: 1rem; }
+.result-short-notice { color: var(--report-muted); font-size: .9rem; line-height: 1.6; margin: 0 0 .8rem; }
+.result-outcome-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.result-outcome-card { min-inline-size: 0; padding: 1.2rem; border-block-start: 3px solid var(--report-accent); }
+.result-outcome-card .result-outcome-title { color: #ffda8b; font: 800 clamp(1.8rem,2.6vw,2.5rem)/1.25 var(--court-heading); margin: 0 0 .6rem; word-break: keep-all; }
+.result-outcome-sub { color: var(--report-text); font-weight: 700; font-size: 1rem; line-height: 1.6; margin: 0 0 .8rem; }
+.result-outcome-sub strong { color: #ffda8b; }
+.result-outcome-court { color: var(--report-muted); font-size: .82rem; line-height: 1.55; margin: 0; }
+.result-outcome-reason { color: var(--report-text); font-size: .95rem; line-height: 1.65; margin: .7rem 0 0; padding-block-start: .7rem; border-block-start: 1px solid var(--report-border); word-break: keep-all; overflow-wrap: anywhere; }
+.result-detail-groups { margin-block-start: 1.2rem; display: grid; gap: .55rem; }
+.result-detail-group { margin: 0; }
+.result-detail-group > summary { min-block-size: 2.75rem; align-content: center; padding-block: .5rem; }
+.result-detail-group .result-detail-section { padding-block: 1rem; border-block-end: 1px solid var(--report-border); }
+.result-detail-section h3 { color: var(--report-accent); font-size: 1.1rem; line-height: 1.6; }
+.result-detail-section p, .result-detail-section li { line-height: 1.75; }
+.result-detail-section li + li { margin-block-start: .45rem; }
+.result-detail-section .report-icon { display: inline-block; vertical-align: middle; }
+.result-record-id { margin-block: .75rem 0; font-size: .85rem; }
+@media(max-width:55rem) { .result-outcome-grid { grid-template-columns: minmax(0,1fr); gap: .7rem; } .result-outcome-card { padding: 1rem; } .result-outcome-card .result-outcome-title { font-size: 2rem; } }

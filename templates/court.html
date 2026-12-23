@@ -1,0 +1,5 @@
+{% macro rule(gavel=false) %}
+<div class="court-rule" aria-hidden="true">
+  {% if gavel %}<span class="court-gavel"></span>{% else %}<span>◆</span>{% endif %}
+</div>
+{% endmacro %}

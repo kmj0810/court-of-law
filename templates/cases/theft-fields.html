@@ -1,0 +1,63 @@
+{% from 'cases/choice-icons.html' import current_choice_icon %}
+<p class="case-help">선택한 내용은 사용자 진술이며 확인된 사실이 아닙니다. 모르는 내용은 ‘모름’을 선택해 주세요. 숫자·날짜 외의 직접 입력은 받지 않습니다.</p>
+{% if legacy_sections %}{% include 'cases/legacy-answers.html' %}{% endif %}
+<form method="post" action="{{ url_for('cases.questions', crime='theft', page=page, edit=1 if editing else 0) }}" data-theft-form novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <script type="application/json" data-form-context>{{ context|tojson }}</script>
+  {% for group in groups %}
+  {% set field = group[0] %}
+  {% set display = question_display(crime, field.key) %}
+  {% set answer = current.get(field.key, {}) %}
+  {% set error = errors.get(field.key) %}
+  {% set old_values = answer.get('value', []) if field.multiple else [answer.get('value')] %}
+  {% set preserved = [] %}
+  {% set active = field.key in active_keys %}
+  {% set uid = 'theft-' ~ field.key %}
+  {% if field.optional %}<details class="theft-detail"{% if error %} open{% endif %} data-conditions='{{ field.conditions|tojson }}'{% if not active %} hidden{% endif %}><summary><span class="question-detail-number">{{ display.number }}</span> {{ display.label }} <span>(선택 상세)</span></summary>{% endif %}
+  <section class="case-question" data-question-key="{{ field.key }}" data-question-number="{{ display.number }}" data-question-parent="{{ display.parent }}"{% if field.is_required and not preserved %} data-answer-required{% endif %}{% if not field.optional %} data-conditions='{{ field.conditions|tojson }}'{% if not active %} hidden{% endif %}{% endif %}>
+    <h2 class="case-question-title" id="{{ uid }}-title">
+      <span class="case-number">{{ display.number }}</span>
+      <span{% if field.key == "t_b2" %} data-duration-label{% endif %}>{{ display.label }}{% if field.is_required %}<span class="case-required" aria-hidden="true"> *</span>{% else %} <small>(선택)</small>{% endif %}</span>
+    </h2>
+    <fieldset class="case-fields" aria-labelledby="{{ uid }}-title">
+      <legend class="visually-hidden"{% if field.key == "t_b2" %} data-duration-label{% endif %}>{{ display.label }}</legend>
+      {% if preserved %}
+      <p class="case-help">기존 응답: {% for key, label in field.choice_items if key in preserved %}{{ label }} · {% endfor %}새 항목을 선택하지 않으면 기존 응답을 유지합니다.</p>
+      {% endif %}
+      {% if field.options %}
+      {% if field.multiple %}<p class="case-help" id="{{ uid }}-help">여러 개를 선택할 수 있습니다. 모름·없음 등 단독 항목은 다른 항목과 함께 선택할 수 없습니다.</p>{% endif %}
+      <div class="case-options" data-choices>
+        {% for key, label in field.choice_items if key not in field.legacy_choices %}
+        {% set selected = key in old_values %}
+        <label class="case-option" for="{{ uid }}-{{ key }}">
+          <input id="{{ uid }}-{{ key }}" type="{{ 'checkbox' if field.multiple else 'radio' }}" name="{{ field.key }}" value="{{ key }}"
+                 {% if selected %}checked{% endif %}{% if not active %} disabled{% endif %}
+                 {% if not field.multiple and field.is_required and not preserved %} required data-required{% endif %}
+                 {% if key in field.exclusive_choices %} data-exclusive{% endif %}
+                 {% if error %} aria-invalid="true" aria-describedby="{{ uid }}-error"{% elif field.multiple %} aria-describedby="{{ uid }}-help"{% endif %}>
+          {{ current_choice_icon(field.key, key) }}
+          <span>{{ label }}</span><span class="case-check" aria-hidden="true"></span>
+        </label>
+        {% endfor %}
+      </div>
+      {% else %}
+      <label class="case-detail" for="{{ uid }}-input"><span>{{ display.label }}</span>
+        <input id="{{ uid }}-input" name="{{ field.key }}" type="{{ field.input_type }}" value="{{ answer.get('value', '') }}"
+               {% if field.numeric %}inputmode="numeric" pattern="[0-9]{1,15}"{% endif %} maxlength="{{ field.limit }}"
+               {% if not active %}disabled{% endif %}{% if field.is_required %} required data-required{% endif %}
+               {% if error %}aria-invalid="true" aria-describedby="{{ uid }}-error"{% endif %}>
+      </label>
+      {% endif %}
+      {% if error %}<p class="case-field-error" id="{{ uid }}-error">{{ error }}</p>{% endif %}
+    </fieldset>
+  </section>
+  {% if field.optional %}</details>{% endif %}
+  {% endfor %}
+  <noscript><p class="case-help">조건부 질문을 표시하려면 ‘입력 항목 확인’을 누른 뒤 이어서 작성해 주세요.</p></noscript>
+  <div class="case-actions">
+    <button class="ui-button ui-secondary case-back" type="submit" name="action" value="back" formnovalidate><span class="case-button-arrow" aria-hidden="true">←</span><span class="case-button-text">이전</span></button>
+    <noscript><button class="ui-button ui-secondary case-back" type="submit" name="action" value="refresh" formnovalidate>입력 항목 확인</button></noscript>
+    
+    <button class="ui-button ui-primary case-next" type="submit" name="action" value="next"><span class="case-button-text">{{ '사건 요약서 보기' if page == 3 else '다음' }}</span><span class="case-button-arrow" aria-hidden="true">→</span></button>
+  </div>
+</form>

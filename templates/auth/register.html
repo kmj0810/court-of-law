@@ -1,0 +1,35 @@
+{% extends "auth/panel.html" %}
+{% from "court.html" import rule %}
+{% from "auth/fields.html" import password_field, csrf_input, design_options, field_error %}
+{% block title %}회원가입 · 법정의 문{% endblock %}
+{% block auth_heading %}회원가입{% endblock %}
+{% block panel_variant %}auth-panel--wide{% endblock %}
+{% block auth_form %}
+{% set errors = field_errors|default({}) %}
+<form method="post" action="{{ url_for('auth.register') }}" data-auth-form="register" novalidate>
+  {{ csrf_input() }}
+  <div class="auth-fields">
+    <div class="auth-field">
+      <label for="username"><span class="field-art field-art--account" aria-hidden="true"></span>아이디</label>
+      <div class="auth-input-row">
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{4,7}" minlength="4" maxlength="20" data-username-max="7" data-error="username-error" placeholder="아이디를 입력하세요." value="{{ username|default('') }}" aria-invalid="{{ 'true' if errors.get('username') else 'false' }}"{% if errors.get('username') %} aria-describedby="username-error"{% endif %} required>
+        <button class="ui-button ui-secondary auth-secondary" type="button" id="check-username" data-url="{{ url_for('auth.check_username') }}">중복확인</button>
+      </div>
+      {{ field_error('username', errors) }}
+      <small id="username-status" role="status" hidden></small>
+    </div>
+    {{ password_field('password', '비밀번호', 'new-password', 12, errors) }}
+    {{ password_field('confirmation', '비밀번호 확인', 'new-password', 12, errors) }}
+    <div class="auth-field">
+      <label for="email"><span class="field-art field-art--mail" aria-hidden="true"></span>이메일</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" value="{{ email|default('') }}" data-error="email-error" aria-invalid="{{ 'true' if errors.get('email') else 'false' }}"{% if errors.get('email') %} aria-describedby="email-error"{% endif %} required>
+      {{ field_error('email', errors) }}
+      <small>인증한 이메일 주소는 비밀번호 재설정에 사용합니다.</small>
+    </div>
+    <fieldset class="auth-design"><legend>성별</legend><div class="style-options">{{ design_options(design|default('')) }}</div>{{ field_error('design', errors) }}<small>가상 법정 화면 디자인에만 사용합니다.</small></fieldset>
+  </div>
+  {{ rule(true) }}
+  <button class="ui-button ui-primary auth-primary court-action art-signup">회원가입</button>
+</form>
+<div class="auth-footer"><a class="ui-button ui-secondary" href="{{ url_for('auth.login') }}">로그인으로 돌아가기</a></div>
+{% endblock %}

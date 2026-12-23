@@ -1,0 +1,18 @@
+/* Reuse the approved crime selection palette and cards. */
+.case-access .access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-access a.crime-card { text-decoration: none; }
+.case-access .crime-card-title { margin-block: 0 1rem; }
+.case-access .crime-card-description { margin-block: .5rem 1rem; }
+.case-access .saved-record { cursor: auto; min-inline-size: 0; }
+.case-access .saved-record p { line-height: 1.7; overflow-wrap: anywhere; }
+.saved-actions, .saved-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.saved-actions { margin-block-start: 1.2rem; }
+.saved-actions a { color: #f6d69c; min-block-size: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: .2em; }
+.saved-toolbar { margin-block: 1.5rem; }
+.saved-toolbar form { margin: 0; }
+.case-access a:focus-visible, .case-access button:focus-visible { outline: 3px solid #ffe1a4; outline-offset: 4px; }
+.case-access a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 42rem) { .case-access .access-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.case-access .crime-card { display: flex; flex-direction: column; gap: .5rem; }
+.case-access .saved-record .saved-actions { margin-block-start: auto; padding-block-start: .6rem; }

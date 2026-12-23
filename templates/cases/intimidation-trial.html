@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'brand.html' import header_logo %}
+{% block title %}협박 가상재판 · 법정의 문{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='loan-trial.css') }}">{% endblock %}
+{% block content %}
+<main class="trial-page" aria-labelledby="trial-title">
+  <header class="trial-brand">{{ header_logo() }}</header>
+  <h1 id="trial-title" class="visually-hidden">협박 가상재판</h1>
+  {% if trial.supported %}
+  <div class="trial-art">
+    <img src="{{ url_for('static', filename='images/pixel-court-' ~ design ~ '.png') }}" width="1672" height="941" alt="판사는 중앙 위, 검사는 왼쪽, 변호인은 오른쪽에 있는 기존 픽셀아트 법정">
+  </div>
+  <section class="trial-dialogue" id="trial-dialogue" aria-label="재판 대화">
+    <img id="trial-portrait" class="trial-portrait" src="{{ url_for('static', filename='images/엄숙한_판사의_초상.png') }}" data-judge-src="{{ url_for('static', filename='images/엄숙한_판사의_초상.png') }}" data-prosecutor-src="{{ url_for('static', filename='images/결연한_검사의_초상.png') }}" data-defense-src="{{ url_for('static', filename='images/진지한_눈빛의_여성_변호사_초상.png') }}" width="1122" height="1402" alt="" aria-hidden="true">
+    <div class="trial-speech" aria-live="polite" aria-atomic="true"><h2 id="trial-speaker">{{ trial.lines[0].name }}</h2><p id="trial-text">{{ trial.lines[0].text }}</p></div>
+    <div class="trial-controls"><button class="trial-control" id="trial-previous" type="button" aria-label="이전 대사" aria-keyshortcuts="ArrowLeft" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="trial-control" id="trial-next" type="button" aria-label="다음 대사" aria-keyshortcuts="Space" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </section>
+  <form id="trial-completion" method="post" action="{{ url_for('cases.complete_intimidation_trial') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="revision" value="{{ revision }}">
+  </form>
+  <noscript><p>대사 진행에는 JavaScript가 필요합니다. 사건 요약으로 돌아가 입력한 답변을 확인할 수 있습니다.</p></noscript>
+  <script type="application/json" id="trial-data">{{ trial.lines|tojson }}</script>
+  <script src="{{ url_for('static', filename='loan-trial.js') }}" defer></script>
+  {% else %}<section class="trial-result"><h2>아직 진행할 수 없는 사건입니다</h2><p>{{ trial.reason }}</p><a class="ui-button ui-secondary" href="{{ url_for('cases.summary', crime='intimidation') }}">사건 요약으로 돌아가기</a></section>{% endif %}
+</main>
+{% endblock %}

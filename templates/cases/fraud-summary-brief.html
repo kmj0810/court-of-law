@@ -1,0 +1,22 @@
+{# Display existing report answers only; do not infer facts or legal conclusions. #}
+{% set brief = namespace(answers={}, concerns=[]) %}
+{% for section in report.sections %}
+  {% for label, value in section %}{% set unused = brief.answers.update({label: value}) %}{% endfor %}
+{% endfor %}
+{% for key, state in report.answer_states.items() if key.startswith('concern_') %}
+  {% set brief.concerns = brief.concerns + [brief.answers.get(state.label, '입력하지 않음')] %}
+{% endfor %}
+{% macro brief_answer(key) -%}
+{{ brief.answers.get(report.answer_states.get(key, {}).get('label'), '현재 경로에서 수집하지 않음') }}
+{%- endmacro %}
+{% set exact_amount = brief.answers.get(report.answer_states.get('amount', {}).get('label')) %}
+{% set exact_value = brief.answers.get(report.answer_states.get('value', {}).get('label')) %}
+<section class="report-box fraud-brief" aria-labelledby="fraud-brief-title">
+  <h2 id="fraud-brief-title">{{ icon('file') }} 내 사건 3줄 요약</h2>
+  <p class="fraud-brief-notice">사용자 진술을 정리한 내용이며, 확인된 사실이나 법적 판단이 아닙니다.</p>
+  <dl class="fraud-brief-lines">
+    <div><dt>거래 유형</dt><dd>{{ report.cards[2][1] }} · 전달 여부: {{ report.cards[3][1] }}</dd></div>
+    <div><dt>사건 규모</dt><dd>{% if exact_amount and exact_amount != '입력하지 않음' %}전달 금액 {{ exact_amount }}원{% if exact_value and exact_value != '입력하지 않음' %} · 물건 가치 {{ exact_value }}원{% endif %}{% elif exact_value and exact_value != '입력하지 않음' %}물건 가치 {{ exact_value }}원{% else %}{{ brief_answer('q4') }}{% endif %}</dd></div>
+    <div><dt>문제 삼는 점</dt><dd>{% if brief.concerns %}{{ brief.concerns|join(' · ') }}{% else %}핵심 의혹에 대한 별도 응답 없음 · 약속 이행: {{ brief_answer('q8') }}{% endif %}</dd></div>
+  </dl>
+</section>

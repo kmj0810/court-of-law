@@ -1,0 +1,29 @@
+{% extends "auth/panel.html" %}
+{% from "court.html" import rule %}
+{% from "auth/fields.html" import csrf_input, password_field %}
+{% set heading = "이메일 인증" if purpose == "verify" else "새 비밀번호 설정" %}
+{% block title %}{{ heading }} · 법정의 문{% endblock %}
+{% block auth_heading %}{{ heading }}{% endblock %}
+{% block panel_variant %}auth-panel--verify{% endblock %}
+
+{% block auth_form %}
+{% if not error %}
+<p class="auth-intro">{% if purpose == "verify" %}받은 메일의 링크로 이메일 주소를 인증합니다.{% else %}계정에 사용할 새 비밀번호를 입력해 주세요.{% endif %}</p>
+{% set errors = field_errors|default({}) %}
+<form method="post" data-email-link data-auth-form="{{ 'reset' if purpose == 'reset' else 'verify' }}" novalidate>
+  {{ csrf_input() }}
+  <input type="hidden" name="token" value="{{ token | default('') }}">
+  {% if validation %}<p class="auth-notice auth-error" role="alert">{{ validation }}</p>{% endif %}
+  {% if purpose == "reset" %}
+    <div class="auth-fields">
+      {{ password_field("password", "새 비밀번호", "new-password", 12, errors) }}
+      {{ password_field("confirmation", "새 비밀번호 확인", "new-password", 12, errors) }}
+    </div>
+  {% endif %}
+  <p class="auth-help" role="status" data-link-error hidden>메일에서 받은 링크를 다시 열어 주세요.</p>
+  {{ rule(true) }}
+  <button class="ui-button ui-primary auth-primary court-action" disabled>{{ "이메일 인증하기" if purpose == "verify" else "비밀번호 재설정" }}</button>
+</form>
+{% endif %}
+<div class="auth-footer"><a class="ui-button ui-secondary" href="{{ url_for('auth.login') }}">로그인으로 돌아가기</a></div>
+{% endblock %}

@@ -1,0 +1,65 @@
+/* Fraud summary additions only; existing report and other crimes stay unchanged. */
+.consultation-notice,
+.fraud-consultation .consultation-section {
+  padding: clamp(.85rem, 1.7vw, 1.4rem);
+}
+.consultation-notice { margin-block-start: 1.1rem; }
+.consultation-notice h2,
+.fraud-consultation h2 {
+  display: flex;
+  align-items: start;
+  gap: .6rem;
+}
+.consultation-notice h2 .report-icon,
+.fraud-consultation h2 .report-icon { margin-block-start: .1rem; }
+.consultation-notice p { margin-block-start: .5rem; }
+.fraud-consultation {
+  display: grid;
+  gap: .85rem;
+  margin-block-start: .85rem;
+  min-inline-size: 0;
+}
+.consultation-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  align-items: start;
+}
+.fraud-consultation ul {
+  margin-block: .7rem 0;
+  padding-inline-start: 1.25rem;
+  color: var(--report-text);
+  line-height: 1.75;
+}
+.fraud-consultation li + li { margin-block-start: .65rem; }
+.fraud-consultation li::marker { color: var(--report-accent); }
+.fraud-consultation h3 {
+  margin-block: 1rem .3rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--report-accent);
+}
+.fraud-consultation .consultation-caption,
+.consultation-material-note { font-size: .92rem; }
+.fraud-consultation .consultation-caption { margin-block-start: .5rem; }
+.consultation-sources > ul { margin-block-start: .6rem; }
+.consultation-sources > ul > li + li {
+  border-block-start: 1px solid var(--report-border);
+  padding-block-start: .8rem;
+}
+.consultation-sources h3 { margin-block: 0 .3rem; }
+.consultation-sources a {
+  display: inline-block;
+  padding-block: .3rem;
+  color: var(--report-accent);
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+}
+.consultation-link-label { font-size: .85rem; font-weight: 400; }
+.consultation-sources .consultation-source-meta {
+  margin-block-start: .4rem;
+  font-size: .88rem;
+}
+@media (max-width: 55rem) {
+  .consultation-columns { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,82 @@
+{% extends 'cases/fraud-report-layout.html' %}
+{% set result_page = true %}
+{% block title %}협박 재판 결과지 · 법정의 문{% endblock %}
+{% block styles %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='trial-result.css') }}">{% endblock %}
+{% block report_body %}
+<section class="result-outcomes " aria-labelledby="actual-outcomes-title">
+  <h2 id="actual-outcomes-title" class="visually-hidden">실제 협박 판례의 판결 결과</h2>
+  <p class="result-short-notice">검증한 실제 사건 3건의 해당 심급 결과입니다. 내 사건과 모두 비슷하다는 뜻이나 예상 처벌이 아닙니다.</p>
+  <div class="result-outcome-grid">
+  {% for item in result.cases %}
+    <article class="report-box result-outcome-card" aria-labelledby="outcome-{{ item.id }}">
+      <h3 class="result-outcome-title" id="outcome-{{ item.id }}">{{ item.outcome }}</h3>
+      <p class="result-outcome-sub">{{ item.result_note }}</p>
+      <p class="result-outcome-court">{{ item.court }} · {{ item.case }}</p>
+      <p class="result-outcome-reason">{{ item.reason }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+<section class="result-detail-groups" aria-label="자세한 설명과 비교">
+  <details class="report-box report-details result-detail-group">
+    <summary>판례 비교</summary>
+    <div class="fraud-record-body">
+    <p>아래 내 사건 항목은 사용자 진술이고, 판례 항목은 공소사실·당사자 주장·법원의 판단을 구분해 표시합니다. 항목의 공통점이 사건 전체의 유사성이나 같은 처벌을 뜻하지 않습니다.</p>
+    {% for item in result.cases %}
+      <section class="result-detail-section" id="case-{{ item.id }}">
+        <h3>{{ item.court }} {{ item.case }}</h3>
+        <p><time datetime="{{ item.date }}">{{ item.date }}</time> 선고 · {{ item.outcome }}</p>
+        <p><strong>현재 답변과의 연결:</strong> {{ item.relevance }}{% if item.mentioned %} · 가상재판에서 언급{% endif %}</p>
+        <p><strong>사건 내용:</strong> {{ item.facts }}</p>
+        <p><strong>당사자 주장·불복 내용:</strong> {{ item.claim }}</p>
+        <p><strong>법원이 인정한 사실과 판단:</strong> {{ item.finding }}</p>
+        <p><strong>적용 법률:</strong> {{ item.laws }}</p><p><strong>주의:</strong> {{ item.caution }} {{ item.finality }}</p>
+        <dl class="intimidation-comparison">
+        {% for row in item.rows %}
+          <div><dt>{{ row.label }} · <strong>{{ row.status }}</strong></dt><dd>내 사건 응답: {{ row.mine }}<br>판례: {{ row.theirs }}</dd></div>
+        {% endfor %}
+        </dl>
+        <a class="loan-source" href="{{ item.url }}" rel="noreferrer">공식 판례 원문 — {{ item.case }}</a>
+      </section>
+    {% endfor %}
+    </div>
+  </details>
+  <details class="report-box report-details result-detail-group">
+    <summary>법률·쟁점</summary>
+    <div class="fraud-record-body">
+      <section class="result-detail-section"><h3>{{ result.law.title }}</h3>
+        <p>{{ result.law.text }}</p><p><strong>왜 검토하나요?</strong> {{ result.law.reason }}</p>
+        <p>확인한 조문 버전 시행일: {{ result.law.effective }} · 공식 자료 확인일: {{ result.law.checked }}</p>
+        <p>사건 발생일이 입력되어도 당시 법령과 경과 규정까지 자동 대조한 것은 아닙니다. 실제 적용 법령은 사건 시점에 맞춰 별도로 확인해야 합니다.</p>
+        <a class="loan-source" href="{{ result.law.url }}" rel="noreferrer">관련 법령 공식 원문</a>
+        <p>{{ result.law.history_note }}</p><a class="loan-source" href="{{ result.law.history_url }}" rel="noreferrer">확인한 연혁 조문 원문</a>
+        <p>실제 공포심과 표현의 위험성을 구분하는 설명은 대법원 2007도606 전원합의체의 다수의견을 기준으로 합니다.</p><a class="loan-source" href="{{ result.law.fear_url }}" rel="noreferrer">공포심·도달 관련 공식 판례</a>
+        <p>가족 관계만으로 존속협박, 반복 횟수만으로 상습협박을 확정하지 않습니다. 위험한 물건·여러 사람의 위세·돈이나 행동 요구·보복·성적 촬영물 관련 응답은 별도 규정의 확인이 필요할 수 있으나 해당 죄명을 자동 판정하지 않습니다. 일반 협박의 처벌불원 규정을 다른 유형에 그대로 적용하지 않습니다.</p>
+      </section>
+      <section class="result-detail-section"><h3>가상재판에서 살핀 쟁점</h3><ul>{% for text in trial.summary %}<li>{{ text }}</li>{% endfor %}</ul>
+        <p>거친 표현이나 불쾌감만으로 협박을 인정하지 않습니다. 실제 공포심이 없었다는 사정 하나로 협박을 부정하지도 않습니다. 도달하지 않았다는 답변만으로 처벌 대상이 아니라고 정하지 않습니다.</p>
+      </section>
+    </div>
+  </details>
+  <details class="report-box report-details result-detail-group">
+    <summary>자료·상담 준비</summary>
+    <div class="fraud-record-body">
+      <section class="result-detail-section"><h3>보유하거나 확인할 수 있다고 답한 자료</h3>
+        <p>{{ result.material_message }}</p>
+        <p>자료 종류에 관한 응답이며 실제 내용·진위·신빙성을 검증한 결과가 아닙니다. 자료 없음·보유 여부 모름·미입력은 서로 다릅니다.</p>
+      </section>
+      <section class="result-detail-section"><h3>추가 확인과 준비 자료</h3>
+        <p>아래는 상담 준비를 위한 추천이며 법률상 필수 증거 목록이 아닙니다. 보유하지 않은 자료가 있다고 가정하지 않습니다.</p>
+        <ul>{% for text in result.preparation %}<li>{{ text }}</li>{% endfor %}</ul>
+        {% if result.checks %}<p>모르거나 아직 입력하지 않은 항목: {{ result.checks|join(' / ') }}</p>{% endif %}
+      </section>
+      <section class="result-detail-section"><h3>변호사에게 물어볼 질문</h3><ul>{% for text in result.questions %}<li>{{ text }}</li>{% endfor %}</ul></section>
+    </div>
+  </details>
+</section>
+{% endblock %}
+{% block report_actions %}
+<nav class="result-navigation" aria-label="결과지 이동"><div class="result-nav-rule" aria-hidden="true"><span>⚖</span></div>
+<a class="result-nav-back" href="{{ url_for('cases.summary',crime='intimidation') }}">← 사건 요약서</a>
+<div class="result-nav-right"><a href="{{ url_for('cases.intimidation_trial') }}">↻ 재판 다시 보기</a><a class="ui-button ui-secondary" href="{{ url_for('cases.saved_case_list') }}">저장된 사건 목록 →</a></div></nav>
+{% endblock %}

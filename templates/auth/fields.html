@@ -1,0 +1,34 @@
+{% macro field_error(name, errors={}) %}
+{% set message = errors.get(name, '') %}
+<p id="{{ name }}-error" class="auth-inline-error" data-error-for="{{ name }}"{% if message %} data-server-error{% else %} hidden{% endif %}>
+  <svg viewBox="0 0 20 20" role="img" aria-label="오류" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 3v1"/></svg><span data-error-text>{{ message }}</span>
+</p>
+{% endmacro %}
+
+{% macro eye_button(id, label='비밀번호') %}
+<button class="auth-eye" type="button" data-password="{{ id }}" data-password-label="{{ label }}" aria-label="{{ label }} 표시" aria-controls="{{ id }}" aria-pressed="false">
+  <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+  <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a20 20 0 0 1-3 3.8M6.2 6.2A23 23 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5.8-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+</button>
+{% endmacro %}
+
+{% macro password_field(id, label, mode, minimum=1, errors={}) %}
+<div class="auth-field">
+  <label for="{{ id }}"><span class="field-art field-art--password" aria-hidden="true"></span>{{ label }}</label>
+  <div class="auth-input-row auth-password-row">
+    <input id="{{ id }}" name="{{ id }}" type="password" autocomplete="{{ mode }}" minlength="{{ minimum }}" maxlength="128"
+           data-error="{{ id }}-error" aria-invalid="{{ 'true' if errors.get(id) else 'false' }}"{% if errors.get(id) %} aria-describedby="{{ id }}-error"{% endif %}
+           {% if mode == "new-password" and id == "password" %}data-new-password data-password-rule="{{ password_rules }}"{% endif %} required>
+    {{ eye_button(id, label) }}
+  </div>
+  {{ field_error(id, errors) }}
+</div>
+{% endmacro %}
+
+{% macro csrf_input() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro design_options(selected='') %}
+{% for value, title, icon in [('male', '남성', '♂'), ('female', '여성', '♀')] %}
+<label><span class="design-icon{% if value == 'female' %} design-icon-female{% endif %}" aria-hidden="true">{{ icon }}</span><span>{{ title }}</span><input name="design" type="radio" value="{{ value }}" {% if selected == value %}checked{% endif %} required></label>
+{% endfor %}
+{% endmacro %}

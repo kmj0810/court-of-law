@@ -1,0 +1,10 @@
+<details class="report-box report-details case-legacy">
+  <summary>이전 설문 답변 보기 — 읽기 전용</summary>
+  <p>이전 답변을 원문대로 보존했습니다. 과거 자유입력과 현재 분기에 해당하지 않는 답변은 새 분석이나 대본에 자동 사용하지 않습니다.</p>
+  {% for entries in legacy_sections %}
+  <section class="report-answer-page">
+    <h3>이전 질문지 {{ loop.index }}페이지</h3>
+    <dl>{% for label, answer in entries %}<div><dt>{{ label }}</dt><dd>{{ answer }}</dd></div>{% endfor %}</dl>
+  </section>
+  {% endfor %}
+</details>

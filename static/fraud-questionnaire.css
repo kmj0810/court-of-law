@@ -1,0 +1,8 @@
+[data-fraud-form] [hidden] { display: none !important; }
+[data-fraud-form] fieldset.case-fields { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+[data-fraud-form] .fraud-detail > summary { padding: .8rem .25rem; color: #e4c397; cursor: pointer; font-weight: 700; }
+[data-fraud-form] .fraud-detail > summary:focus-visible { outline: 2px solid #f4d9a3; outline-offset: 3px; }
+[data-fraud-form] input { font-size: max(1rem, 1em); color-scheme: dark; min-inline-size: 0; }
+[data-fraud-form] .case-help { overflow-wrap: anywhere; }
+.case-legacy { padding: 1rem; border: 1px solid #896344; color: #e8d3b8; overflow-wrap: anywhere; }
+.case-legacy dd { margin-inline-start: 0; white-space: pre-wrap; }

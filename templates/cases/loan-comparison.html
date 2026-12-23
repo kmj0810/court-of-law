@@ -1,0 +1,70 @@
+{% macro badge(status) -%}
+<span class="loan-status loan-status-{{ {'공통점': 'same', '차이점': 'different', '비교 불가': 'unknown'}[status] }}">{{ {'공통점': '＝', '차이점': '≠', '비교 불가': '?'}[status] }} {{ status }}</span>
+{%- endmacro %}
+<section class="loan-comparison" aria-labelledby="loan-comparison-title">
+  <header class="loan-heading">
+    <h2 id="loan-comparison-title">{{ icon('scales') }} 실제 대여금 판례와 비교</h2>
+    <p>{{ comparison.notice }}</p>
+  </header>
+  {% if not comparison.cases %}<p class="report-box loan-empty">{{ comparison.message }}</p>{% endif %}
+  <div class="loan-cards">
+  {% for item in comparison.cases %}
+  <article class="report-box loan-case" aria-labelledby="precedent-{{ item.id }}">
+    <header class="loan-case-header">
+      <p class="loan-meta">{{ item.court }} · <time datetime="{{ item.date }}">{{ item.date }}</time></p>
+      <h3 id="precedent-{{ item.id }}">{{ item.case }}</h3>
+    </header>
+
+    <div class="loan-result">
+      <h4>해당 심급의 실제 결과</h4>
+      <p><strong>{{ item.outcome }}</strong></p>
+      {% if item.fine_won_by_defendant %}<ul>{% for fine in item.fine_won_by_defendant %}<li>피고인 {{ loop.index }}: 벌금 {{ "{:,}".format(fine) }}원 유지</li>{% endfor %}</ul>{% endif %}
+      <p class="loan-finality">확정 여부: {{ item.finality }}</p>
+    </div>
+    <div class="loan-reason"><h4>왜 이런 판단을 했나요?</h4><p>{% if item.id == '230819' %}법원은 문자와 피해자 진술 등을 근거로 거짓 설명을 인정했습니다. 당시 채무·재산·수입 상황을 살펴 갚을 능력이 있었다는 주장을 받아들이지 않았습니다.{% elif item.id == '194869' %}계속된 거래와 소득·이자 지급 등을 고려하면, 돈을 빌릴 당시부터 속일 의도가 있었다고 단정하기 어렵다고 봤습니다. 1심이 품은 합리적인 의심이 해소되지 않았다는 이유로 돌려보낸 사건입니다.{% else %}법원은 회사 인수가 불확실하고 담보를 처분할 권한도 없었던 점 등을 근거로, 갚을 의사·능력 없이 돈을 받았다고 인정했습니다.{% endif %}</p>{% if item.id == '164920' %}<p>별도의 양형 이유는 본문에서 확인되지 않습니다. 위 내용은 범죄사실 인정 근거입니다.</p>{% endif %}</div>
+    <details class="loan-details report-disclosure">
+      <summary>전체 비교·판단 근거 펼쳐보기</summary>
+      <div class="loan-expanded">
+        <p class="loan-story">{{ item.story }}</p>
+    <div class="loan-preview">
+      <h4>핵심 비교</h4>
+      {% for row in item.rows if row.label in ['거래 유형', '피해 금액·차용금', '약속 이행'] %}
+      <div><span>{{ row.label }}</span>{{ badge(row.status) }}<p>내 답변: {{ row.user }}</p></div>
+      {% endfor %}
+    </div>
+
+        <h4>당사자의 주장 — 법원 인정 사실과 구별</h4>
+        <ul>{% for text in item.party_claims %}<li>{{ text }}</li>{% endfor %}</ul>
+        <h4>법원의 인정 사실·판단 이유</h4>
+        <ul>{% for text in item.court_findings %}<li>{{ text }}</li>{% endfor %}</ul>
+        <h4>공통점·차이점·비교 불가</h4>
+        <dl class="loan-rows">
+        {% for row in item.rows %}
+          <div class="loan-row">
+            <dt>{{ row.label }} {{ badge(row.status) }}</dt>
+            <dd><span class="loan-label">내 답변 — 사용자 진술</span>{{ row.user }}</dd>
+            <dd><span class="loan-label">판결문에서 확인한 내용</span>{{ row.court }}</dd>
+            <dd class="loan-limit">{{ row.reason }}</dd>
+          </div>
+        {% endfor %}
+        </dl>
+        <h4>비교할 수 없는 정보와 활용 한계</h4>
+        <p>배상명령: {{ item.compensation }}</p>
+        <p>추징: {{ item.collection }}</p>
+        <p>전과: {{ item.prior }}</p>
+        <p>{{ item.use }}</p>
+        <p>판결문에 기재되지 않았다는 이유로 없다고 해석하지 않습니다.</p>
+      <a class="loan-source" href="{{ item.official_source }}" target="_blank" rel="noopener noreferrer">공식 판례 원문 확인 <span class="visually-hidden">(새 창)</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
+
+  </article>
+  {% endfor %}
+  </div>
+  {% if comparison.cases %}
+  <aside class="loan-caution report-box">
+    <p>판례의 결과는 내 사건의 예상 처벌이 아닙니다. <strong>파기환송은 확정 무죄가 아니며, 배상명령은 벌금이나 실제 회복액이 아닙니다.</strong></p>
+    <details class="report-disclosure"><summary>비교 범위와 해석 시 주의사항</summary><p>{{ comparison.message }}</p></details>
+  </aside>
+  {% endif %}
+</section>

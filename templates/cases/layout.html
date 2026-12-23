@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "court.html" import rule %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='game-scenes.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='questionnaire.css') }}">
+{% endblock %}
+{% block content %}
+<main class="case-scene court-backdrop game-scene">
+  <section class="case-plate game-plate" aria-labelledby="case-title">
+    <div class="plate-cap" aria-hidden="true"></div>
+    <div class="plate-inner">
+      <header class="case-header">
+        <p class="case-crime">{{ crime_name }}</p>
+        <h1 class="court-title" id="case-title">{% block case_title %}{% endblock %}</h1>
+        {{ rule() }}
+        {% block case_intro %}{% endblock %}
+      </header>
+      {% block case_body %}{% endblock %}
+    </div>
+    <div class="plate-base" aria-hidden="true"></div>
+  </section>
+</main>
+{% block case_scripts %}{% endblock %}
+{% endblock %}

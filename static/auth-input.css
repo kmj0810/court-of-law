@@ -1,0 +1,37 @@
+/* Only loaded on local account input screens; existing frames/artwork stay intact. */
+[data-auth-form] .auth-field { gap:.2rem; }
+[data-auth-form] input:not([type=checkbox]):not([type=radio]):not([type=hidden]) { font-size:1rem; background:#28160f; color:#fff0d9; }
+[data-auth-form] input[aria-invalid=true] { border-color:#ba8a50; box-shadow:none; }
+.auth-inline-error { display:flex; align-items:flex-start; gap:.3rem; margin:0; color:#f7cf8d; font:.8rem/1.4 var(--court-body); word-break:keep-all; overflow-wrap:anywhere; }
+.auth-inline-error[hidden],#username-status[hidden] { display:none !important; }
+.auth-inline-error svg { flex:none; inline-size:.95rem; block-size:.95rem; margin-block-start:.08rem; fill:none; stroke:currentColor; stroke-width:1.7; }
+.auth-password-row { position:relative; display:block; min-inline-size:0; }
+[data-auth-form] .auth-password-row input { padding-inline-end:3.25rem; }
+.auth-eye { position:absolute; inset-inline-end:.2rem; inset-block-start:50%; transform:translateY(-50%); display:grid; place-items:center; inline-size:2.75rem; block-size:2.75rem; min-block-size:44px; padding:.6rem; border:0; border-radius:.4rem; color:#efcc8f; background:transparent; cursor:pointer; }
+.auth-eye svg { inline-size:1.4rem; block-size:1.4rem; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.auth-eye:hover { background:#f4c87314; }
+.auth-eye:focus-visible { outline:2px solid #ffe2a1; outline-offset:-2px; }
+.auth-eye[aria-pressed=false] .eye-closed,.auth-eye[aria-pressed=true] .eye-open { display:none; }
+#username-status { color:#eed097; font-size:.8rem; line-height:1.4; }
+.auth-panel:has([data-auth-form=register]) form { gap:.5rem; }
+.auth-panel:has([data-auth-form=register]) .auth-fields { gap:.5rem; padding:clamp(.65rem,2vw,.85rem); }
+.auth-panel:has([data-auth-form=register]) .auth-design { padding-block-start:.2rem; gap:.4rem; }
+.auth-panel:has([data-auth-form=register]) .auth-field small,.auth-panel:has([data-auth-form=register]) .auth-design small { font-size:.78rem; }
+.auth-panel .auth-notice.auth-error,.login-page .auth-notice.auth-error { background:#352114; border-color:#d3a566; color:#f7cf8d; }
+/* Restore the original artwork coordinates while retaining inline errors and the eye control. */
+.login-entry,.login-entry .login-form,.login-entry .auth-field,.login-entry .auth-password-row,.login-entry-options { display:contents; position:static; }
+.login-entry .login-input { position:absolute; left:41.75%; block-size:5.45%; min-block-size:0; padding:0 .65cqw; border:0; border-radius:.15rem; background:#21130e; font:400 clamp(.86rem,1.2cqw,1.6rem)/1.2 var(--court-body); }
+.login-entry .login-username { top:38.13%; inline-size:19.85%; }
+.login-entry .auth-password-row .login-password { top:46.84%; inline-size:16.85%; padding-inline-end:.65cqw; }
+.login-entry .auth-eye { position:absolute; inset-inline-start:calc(60.3% - max(22px,1.55%)); inset-inline-end:auto; inset-block-start:calc(49.565% - max(22px,2.725%)); inline-size:max(44px,3.1%); block-size:max(44px,5.45%); transform:none; background:#21130e; }
+.login-page .login-control.ui-button { min-block-size:0 !important; color:transparent !important; background:transparent !important; padding:0 !important; }
+.login-page .login-control.ui-button:hover { background:transparent !important; }
+.login-entry .login-remember { position:absolute; color:transparent; }
+.login-entry .login-forgot { position:absolute; color:transparent !important; font-size:.75rem; }
+.login-entry .auth-inline-error { position:absolute; left:38.1%; inline-size:24%; font-size:clamp(.7rem,.95cqw,.85rem); }
+.login-entry #username-error { top:44.1%; }
+.login-entry #password-error { top:52.6%; }
+@media(forced-colors:active) { .auth-eye { color:ButtonText; } [data-auth-form] input[aria-invalid=true] { outline:2px solid Highlight; } }
+@media(min-width:44rem) { .auth-panel--wide [data-auth-form] .auth-field > .auth-inline-error { grid-column:2; } }
+
+[data-auth-form=register] #username::placeholder { font-size:.9em; }

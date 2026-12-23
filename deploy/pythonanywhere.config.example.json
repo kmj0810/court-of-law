@@ -1,0 +1,10 @@
+{
+  "LAWCOURT_SECRET_KEY": "",
+  "LAWCOURT_ACCOUNT_DB": "/home/YOUR_USERNAME/lawcourt-data/demo.sqlite3",
+  "LAWCOURT_BASE_URL": "https://YOUR_USERNAME.pythonanywhere.com",
+  "LAWCOURT_ALLOWED_HOSTS": "YOUR_USERNAME.pythonanywhere.com",
+  "LAWCOURT_GMAIL_ADDRESS": "",
+  "LAWCOURT_GMAIL_APP_PASSWORD": "",
+  "LAWCOURT_GOOGLE_CLIENT_ID": "",
+  "LAWCOURT_GOOGLE_CLIENT_SECRET": ""
+}

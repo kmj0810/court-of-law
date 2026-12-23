@@ -1,0 +1,37 @@
+{% extends 'cases/access-layout.html' %}
+{% block title %}나의 사건 기록 · 법정의 문{% endblock %}
+{% block access_title %}<svg class="records-crest" viewBox="610 75 390 70" width="390" height="70" aria-hidden="true" focusable="false"><image href="{{ url_for('static', filename='images/records-final-reference.png') }}" width="1607" height="979" /></svg><span class="records-title"><svg class="records-laurel records-laurel--left" viewBox="500 155 60 85" aria-hidden="true" focusable="false"><image href="{{ url_for('static', filename='images/records-final-reference.png') }}" width="1607" height="979" /></svg>나의 사건 기록<svg class="records-laurel records-laurel--right" viewBox="1060 155 60 85" aria-hidden="true" focusable="false"><image href="{{ url_for('static', filename='images/records-final-reference.png') }}" width="1607" height="979" /></svg></span>{% endblock %}
+{% block access_intro %}이전에 작성한 사건을 확인해 보세요.{% endblock %}
+{% block styles %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='saved-records.css') }}">{% endblock %}
+{% macro dossier_art() -%}
+<svg class="record-illustration" viewBox="480 390 290 335" width="290" height="335" aria-hidden="true" focusable="false"><image href="{{ url_for('static', filename='images/records-final-reference.png') }}" width="1607" height="979" style="clip-path: polygon(560px 402px, 620px 398px, 690px 407px, 739px 423px, 752px 444px, 715px 710px, 520px 710px, 488px 679px, 489px 651px, 544px 418px);" /></svg>
+{%- endmacro %}
+{% macro record_icon(name) -%}
+<svg class="record-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{% if name == 'folder' %}<path d="M3 7V5h6l3 3h9l-3 12H3Z"/>
+{% elif name == 'book' %}<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>
+{% elif name == 'trash' %}<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>{% elif name == 'pencil' %}<path d="m4 16 12-12 4 4L8 20l-5 1Zm9-9 4 4M4 16l4 4"/>
+{% else %}<use href="{{ url_for('static', filename='questionnaire-icons.svg') }}#{{ name }}"/>{% endif %}
+</svg>
+{%- endmacro %}
+{% block access_body %}
+<div class="records-desk" aria-hidden="true"></div>
+{% if not ready %}<p class="crime-notice">사건별 저장 준비가 필요합니다. 기존 기록은 보존되어 있습니다.</p>{% elif not records and not other_records %}<p class="crime-notice" role="status">저장된 사건이 없습니다. 설문지를 작성하면 이곳에서 다시 확인할 수 있습니다.</p>{% endif %}
+<div class="crime-grid access-grid record-archive">
+{% for record in records %}
+<article class="crime-card saved-record" aria-labelledby="saved-{{ record.id }}">{{ dossier_art() }}
+<div class="record-info"><header class="record-cover"><span class="record-tab">사건 기록 <span>#{{ record.id }}</span></span><h2 class="crime-card-title" id="saved-{{ record.id }}">{{ record.title }}</h2></header>
+{% if record.created_at or record.updated_at %}<p class="crime-card-description">{% if record.created_at %}{{ record_icon('calendar') }}작성일: <time datetime="{{ record.created_at }}">{{ record.created_at[:10] }}</time>{% endif %}{% if record.updated_at and (not record.created_at or record.updated_at[:10] != record.created_at[:10]) %}{% if record.created_at %}<span class="record-date-divider" aria-hidden="true"> · </span>{% endif %}수정일: <time datetime="{{ record.updated_at }}">{{ record.updated_at[:10] }}</time>{% endif %}</p>{% endif %}
+{% if record.missing %}<p>{{ record.missing }}페이지부터 이어서 작성하세요.</p>{% elif not record.supported %}<p>이 사건은 요약과 답변을 확인할 수 있습니다. 현재 결과지는 대여금 지원 경로만 제공합니다.</p>{% endif %}
+</div><footer class="saved-actions">{% if record.missing %}<a class="ui-button ui-primary" href="{{ url_for('cases.questions',crime=record.crime,page=record.missing,case_id=record.id) }}">작성 이어가기<span class="visually-hidden"> — 사건 {{ record.id }}</span></a>{% else %}{% if record.supported %}<a class="ui-button ui-primary" href="{{ url_for(record.result_endpoint,case_id=record.id) }}">{{ record_icon('file') }}결과지 확인<span class="visually-hidden"> — 사건 {{ record.id }}</span></a>{% endif %}<a class="record-text-action" href="{{ url_for('cases.summary',crime=record.crime,case_id=record.id) }}">{{ record_icon('book') }}사건 요약<span class="visually-hidden"> — 사건 {{ record.id }}</span></a><a class="record-text-action" href="{{ url_for('cases.questions',crime=record.crime,page=1,edit=1,case_id=record.id) }}">{{ record_icon('pencil') }}답변 수정<span class="visually-hidden"> — 사건 {{ record.id }}</span></a>{% endif %}
+<button type="button" class="record-delete" data-delete-dialog="delete-{{ record.id }}" aria-label="삭제 — {{ record.title }} 사건 {{ record.id }}" title="사건 삭제">{{ record_icon('trash') }}</button></footer>
+<dialog class="record-delete-dialog" id="delete-{{ record.id }}" aria-labelledby="delete-title-{{ record.id }}">
+<h1 id="delete-title-{{ record.id }}">이 사건을 삭제하시겠습니까?</h1>
+<div class="record-delete-actions"><form method="dialog"><button class="modal-cancel" autofocus>취소</button></form>
+<form method="post" action="{{ url_for('cases.delete_saved_case',case_id=record.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="confirmation" value="delete"><button class="modal-delete" type="submit">삭제</button></form></div>
+</dialog></article>
+{% endfor %}
+{% for crime in other_records %}<article class="crime-card saved-record">{{ dossier_art() }}<div class="record-info"><header class="record-cover"><span class="record-tab">사건 기록</span><h2 class="crime-card-title">{{ crime_types[crime][0] }} 사건</h2></header></div><footer class="saved-actions">{% if crime == 'theft' %}<a class="ui-button ui-secondary" href="{{ url_for('cases.theft_result') }}">결과지 확인<span class="visually-hidden"> — 절도</span></a><a class="ui-button ui-secondary" href="{{ url_for('cases.questions',crime='theft',page=1,edit=1) }}">답변 수정<span class="visually-hidden"> — 절도</span></a>{% elif crime == 'defamation' %}<a class="ui-button ui-secondary" href="{{ url_for('cases.defamation_result') }}">결과지 확인<span class="visually-hidden"> — 명예훼손</span></a><a class="ui-button ui-secondary" href="{{ url_for('cases.questions',crime='defamation',page=1,edit=1) }}">답변 수정<span class="visually-hidden"> — 명예훼손</span></a>{% elif crime == 'intimidation' %}<a class="ui-button ui-secondary" href="{{ url_for('cases.intimidation_result') }}">결과지 확인<span class="visually-hidden"> — 협박</span></a><a class="ui-button ui-secondary" href="{{ url_for('cases.questions',crime='intimidation',page=1,edit=1) }}">답변 수정<span class="visually-hidden"> — 협박</span></a>{% elif crime == 'injury' %}<a class="ui-button ui-secondary" href="{{ url_for('cases.injury_result') }}">결과지 확인<span class="visually-hidden"> — 상해</span></a><a class="ui-button ui-secondary" href="{{ url_for('cases.questions',crime='injury',page=1,edit=1) }}">답변 수정<span class="visually-hidden"> — 상해</span></a>{% elif crime == 'assault' %}<a class="ui-button ui-secondary" href="{{ url_for('cases.assault_result') }}">결과지 확인<span class="visually-hidden"> — 폭행</span></a><a class="ui-button ui-secondary" href="{{ url_for('cases.questions',crime='assault',page=1,edit=1) }}">답변 수정<span class="visually-hidden"> — 폭행</span></a>{% endif %}<a class="ui-button ui-secondary" href="{{ url_for('cases.summary',crime=crime) }}">사건 기록 확인<span class="visually-hidden"> — {{ crime_types[crime][0] }}</span></a></footer></article>{% endfor %}
+</div>
+<script src="{{ url_for('static', filename='saved-records.js') }}" defer></script>
+{% endblock %}

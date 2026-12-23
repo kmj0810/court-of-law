@@ -1,0 +1,27 @@
+{% extends 'cases/fraud-report-layout.html' %}
+{% block title %}사기 사건 요약서 · 법정의 문{% endblock %}
+{% block report_body %}
+{% if g.current_case_id %}<p class="report-muted">저장 사건 #{{ g.current_case_id }}</p>{% endif %}
+{% include 'cases/fraud-summary-brief.html' %}
+{% if '제한 경로' in report.title %}<p class="report-box fraud-brief">{{ report.title }} — {{ report.description }}</p>{% endif %}
+<section class="report-box fraud-brief" aria-labelledby="record-status-title">
+  <h2 id="record-status-title">약속과 현재 상태</h2>
+  <dl class="fraud-brief-lines">
+  {% for key in ['q6', 'q8', 'recovery'] %}
+    {% set state = report.answer_states.get(key, {}) %}
+    {% if state %}<div><dt>{{ {'q6':'약속', 'q8':'이행 상태', 'recovery':'반환 상태'}[key] }}</dt><dd>{% set current = namespace(text='현재 경로에서 수집하지 않음') %}{% for section in report.sections %}{% for label, answer in section if label == state.label %}{% set current.text = answer %}{% endfor %}{% endfor %}{{ current.text }}</dd></div>{% endif %}
+  {% endfor %}
+  </dl>
+</section>
+<section class="report-box fraud-brief" aria-labelledby="record-materials-title">
+  <h2 id="record-materials-title">보유한다고 답한 자료</h2>
+  {% if report.evidence_message %}<p>{{ report.evidence_message }}</p>{% else %}<ul>{% for index,label,note in report.evidence %}<li>{{ label }}{% if note %} — {{ note }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% if legacy_sections %}{% include 'cases/legacy-answers.html' %}{% endif %}
+{% include 'cases/answer-review.html' %}
+{% endblock %}
+{% block report_actions %}
+<a class="ui-button ui-secondary report-back" href="{{ url_for('cases.questions', crime='fraud', page=1, edit=1) }}">← 답변 수정</a>
+<div class="report-pending">{% if trial.supported %}<a class="ui-button ui-primary trial-launch" href="{{ url_for('cases.loan_trial') }}">{{ icon('scales') }} 가상재판 시작 →</a>{% else %}<p>{{ trial.reason }}</p>{% endif %}</div>
+<p><a class="ui-button ui-secondary loan-source" href="{{ url_for('cases.saved_case_list') }}">저장된 사건 목록</a></p>
+{% endblock %}

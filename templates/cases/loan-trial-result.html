@@ -1,0 +1,94 @@
+{% extends 'cases/fraud-report-layout.html' %}
+{% set result_page = true %}
+{% block title %}재판 결과지 · 법정의 문{% endblock %}
+{% block styles %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='trial-result.css') }}">{% endblock %}
+{% block report_body %}
+<section class="result-outcomes" aria-labelledby="actual-outcomes-title">
+  <h2 id="actual-outcomes-title" class="visually-hidden">실제 판례의 판결 결과</h2>
+  <p class="result-short-notice">실제 판례의 결과이며, 내 사건의 예상 처벌이 아닙니다.</p>
+  <div class="result-outcome-grid">
+  {% for item in comparison.cases %}
+    <article class="report-box result-outcome-card" aria-labelledby="outcome-{{ item.id }}">
+      <h3 class="result-outcome-title" id="outcome-{{ item.id }}">{% if item.fine_won_by_defendant %}벌금형{% elif item.id == '194869' %}파기환송{% else %}징역 {{ item.imprisonment }}{% endif %}</h3>
+      <p class="result-outcome-sub">{% if item.fine_won_by_defendant %}피고인별 {% for fine in item.fine_won_by_defendant %}{{ fine // 10000 }}만 원{% if not loop.last %}·{% endif %}{% endfor %} 유지{% elif item.id == '194869' %}유죄 부분 파기환송 · <strong>무죄 확정 아님</strong>{% else %}해당 심급 선고 · 확정 여부 확인 불가{% endif %}</p>
+      <p class="result-outcome-court">{{ item.court }} · {{ item.case }}</p>
+      <p class="result-outcome-reason">{% if item.id == '230819' %}문자·피해자 진술과 당시 재정 사정을 살펴 거짓 설명을 인정했습니다.{% elif item.id == '194869' %}계속된 거래·소득·이자 지급 등을 고려해 처음부터 속일 의도가 있었다고 단정하기 어렵다고 봤습니다.{% else %}회사 인수가 불확실하고 담보 처분 권한도 없어, 갚을 의사·능력 없이 돈을 받았다고 인정했습니다.{% endif %}</p>
+    </article>
+  {% else %}<p class="report-box">{{ comparison.message }}</p>{% endfor %}
+  </div>
+</section>
+<section class="result-detail-groups" aria-label="자세한 설명과 비교">
+  <details class="report-box report-details result-detail-group">
+    <summary>판례별 사실관계·판단 근거와 내 사건 비교</summary>
+    <div class="fraud-record-body">{% include 'cases/loan-comparison.html' %}</div>
+  </details>
+  <details class="report-box report-details result-detail-group">
+    <summary>관련 법률과 가상재판 쟁점</summary>
+    <div class="fraud-record-body">
+<section class="report-box fraud-brief" aria-labelledby="result-laws-title">
+  <h2 id="result-laws-title">관련 법률</h2>
+  {% for source in consultation.legal_sources if source.id in ['criminal_347','criminal_352'] %}
+  <div class="result-law"><h3>{{ source.title }}</h3><p><strong>왜 검토하나요?</strong> {% if source.id == 'criminal_347' %}거짓 설명을 믿고 돈을 건넨 것인지 살펴보기 위한 법률입니다.{% else %}돈을 건네지 않았더라도 미수 관련 검토가 필요한지 확인하기 위한 규정입니다.{% endif %}</p></div>
+  {% endfor %}
+  <p class="report-muted">입력한 진술에 따른 검토 안내이며 실제 법률 적용이나 예상 처벌을 판단하지 않습니다.</p>
+</section>
+<section class="result-detail-section">
+    <h3>{{ icon('scales') }} 검토할 주요 법적 쟁점</h3>
+    <ul>
+      {% for item in consultation.issues %}<li>{{ item.text }}</li>{% endfor %}
+    </ul>
+  </section><section class="result-detail-section"><h3>가상재판 핵심 결론</h3><div class="fraud-record-body">
+  
+  <p>저장된 사용자 답변을 바탕으로 구성한 교육용 쟁점 정리입니다. 실제 유죄·무죄나 예상 처벌을 판단한 결과가 아닙니다.</p>
+  <ul>{% for text in trial.summary[:-1] %}<li>{{ text }}</li>{% endfor %}</ul>
+</div></section><section class="result-detail-section"><h3>가상재판 쟁점 정리 전문</h3><div class="fraud-record-body">{% for line in trial.lines if line.stage == 4 %}<p><strong>{{ line.name }}</strong> — {{ line.text }}</p>{% endfor %}</div></section><section class="result-detail-section">
+    <h3>{{ icon('file') }} 관련 법령 및 공식 출처</h3>
+    <p class="consultation-caption">{{ consultation.law_applicability.message }}</p>
+    <ul>
+      {% for source in consultation.legal_sources %}
+        <li>
+          <h3><a href="{{ source.url }}" rel="noreferrer">{{ source.title }} <span class="consultation-link-label">공식 원문</span></a></h3>
+          <p>{{ source.scope }}</p>
+          <p class="consultation-source-meta">
+            {% if source.version_effective_on %}확인한 법령 버전 시행일: <time datetime="{{ source.version_effective_on }}">{{ source.version_effective_on }}</time> · {{ source.law_number }}<br>{% endif %}
+            {% if source.decided_on %}선고일: <time datetime="{{ source.decided_on }}">{{ source.decided_on }}</time> · {{ source.court }} · {{ source.case_number }}<br>{% endif %}
+            공식 자료 확인일: <time datetime="{{ source.checked_on }}">{{ source.checked_on }}</time>
+          </p>
+          <p class="consultation-caption">{{ source.note }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+    </div>
+  </details>
+  <details class="report-box report-details result-detail-group">
+    <summary>보유 자료·추가 확인 사항과 상담 준비</summary>
+    <div class="fraud-record-body">
+<section class="result-detail-section"><h3>보유 자료와 해석의 한계</h3><div class="fraud-record-body"><p>{{ consultation.reported_materials.message or '선택한 자료를 아래에서 확인하세요.' }}</p><ul>{% for index,label,note in report.evidence %}<li>{{ label }}{% if note %} — {{ note }}{% endif %}</li>{% endfor %}</ul><p>{{ consultation.reported_materials.note }}</p></div></section><section class="result-detail-section">
+      <h3>{{ icon('file') }} 추가 확인할 정보와 준비 자료</h3>
+      <p class="consultation-caption">{{ consultation.preparation_notice }}</p>
+      <ul>
+        {% for item in consultation.preparation %}<li>{{ item.text }}</li>{% endfor %}
+      </ul>
+      {% if consultation.answer_checks %}
+        <h3>답변에서 함께 확인할 부분</h3>
+        <ul>
+          {% for item in consultation.answer_checks %}<li>{{ item.text }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section><section class="result-detail-section">
+      <h3>{{ icon('chat') }} 변호사에게 물어볼 질문</h3>
+      <ul>
+        {% for item in consultation.lawyer_questions %}<li>{{ item.text }}</li>{% endfor %}
+      </ul>
+    </section>
+    </div>
+  </details>
+</section>
+{% if g.current_case_id %}<p class="report-muted result-record-id">저장 사건 #{{ g.current_case_id }}</p>{% endif %}
+{% endblock %}
+{% block report_actions %}
+<nav class="result-navigation" aria-label="결과지 이동"><div class="result-nav-rule" aria-hidden="true"><span>⚖</span></div>
+<a class="result-nav-back" href="{{ url_for('cases.summary',crime='fraud') }}">← 사건 요약서</a>
+<div class="result-nav-right"><a href="{{ url_for('cases.loan_trial') }}">↻ 재판 다시 보기</a><a class="ui-button ui-secondary" href="{{ url_for('cases.saved_case_list') }}">저장된 사건 목록 →</a></div></nav>
+{% endblock %}
